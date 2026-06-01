@@ -104,21 +104,52 @@ class StoryScript:
         return asdict(self)
 
 
-def generate_script(channel: dict | None = None, theme: str | None = None,
-                    model: str = DEFAULT_MODEL, api_key: str | None = None) -> StoryScript:
-    from anthropic import Anthropic
+def _strip_fence(text: str) -> str:
+    """Reduce a model response to the JSON object it contains.
 
+    Handles a leading ```json fence and any prose the CLI prints around the
+    object by clipping to the outermost braces.
+    """
+    text = text.strip()
+    if text.startswith("```"):
+        text = text.split("```", 2)[1]
+        if text.lstrip().lower().startswith("json"):
+            text = text.lstrip()[4:]
+    start, end = text.find("{"), text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        text = text[start : end + 1]
+    return text.strip()
+
+
+def generate_script(channel: dict | None = None, theme: str | None = None,
+                    model: str = DEFAULT_MODEL, api_key: str | None = None,
+                    use_cli: bool = False) -> StoryScript:
     profile = {**DEFAULT_PROFILE, **(channel or {})}
     system = SYSTEM_TEMPLATE.format(**profile)
     user = USER_TEMPLATE.format(theme=(theme + " ") if theme else "")
 
-    client = Anthropic(api_key=api_key or os.environ["ANTHROPIC_API_KEY"])
-    msg = client.messages.create(model=model, max_tokens=8000, system=system,
-                                 messages=[{"role": "user", "content": user}])
-    text = "".join(b.text for b in msg.content if getattr(b, "type", None) == "text").strip()
-    if text.startswith("```"):
-        text = text.split("```", 2)[1].lstrip("json").strip()
-    data = json.loads(text)
+    text: str | None = None
+    # Prefer the local `claude` CLI (bills the user's subscription, not the
+    # per-token API) when asked. Any CLI failure falls back to the API path so
+    # the pipeline never hard-fails on a missing/broken binary.
+    if use_cli:
+        try:
+            from ..clients import claude_cli
+            if claude_cli.cli_available():
+                text = claude_cli.complete(f"{system}\n\n{user}")
+        except Exception as e:  # noqa: BLE001 — fall back to API on any CLI error
+            print(f"  claude CLI script gen failed ({e}); falling back to API")
+            text = None
+
+    if text is None:
+        from anthropic import Anthropic
+        client = Anthropic(api_key=api_key or os.environ["ANTHROPIC_API_KEY"])
+        msg = client.messages.create(model=model, max_tokens=8000, system=system,
+                                     messages=[{"role": "user", "content": user}])
+        text = "".join(b.text for b in msg.content
+                       if getattr(b, "type", None) == "text").strip()
+
+    data = json.loads(_strip_fence(text))
 
     th = data.get("thumbnail", {})
     return StoryScript(

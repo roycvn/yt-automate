@@ -5,8 +5,8 @@
     "dockerfilePath": "Dockerfile.generator"
   },
   "deploy": {
-    "startCommand": "python -m src.produce",
-    "cronSchedule": "0 2 * * *",
+    "startCommand": "python -m src.publish_run",
+    "cronSchedule": "30 1 * * *",
     "restartPolicyType": "NEVER"
   }
 }

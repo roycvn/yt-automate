@@ -40,7 +40,8 @@ def youtube_for(lang: str) -> YouTubeClient | None:
     return YouTubeClient(cid, sec, tok) if (cid and sec and tok) else None
 
 
-def load_or_generate_script(out: Path, reuse: Path | None, channel: dict) -> StoryScript:
+def load_or_generate_script(out: Path, reuse: Path | None, channel: dict,
+                            use_cli: bool = False) -> StoryScript:
     if reuse and reuse.exists():
         d = json.loads(reuse.read_text())
         th = d.get("thumbnail") or {}
@@ -51,15 +52,27 @@ def load_or_generate_script(out: Path, reuse: Path | None, channel: dict) -> Sto
             [Scene(s["id"], s.get("narration") or s.get("narration_hi", ""),
                    s["image_prompt"], s.get("duration_seconds"))
              for s in d["scenes"]])
-    s = generate_script(channel=channel)
+    s = generate_script(channel=channel, use_cli=use_cli)
     (out / "script.json").write_text(json.dumps(s.to_dict(), ensure_ascii=False, indent=2))
     return s
 
 
 def produce(reuse_script: Path | None = None,
-            privacy: str = "private", upload: bool = True) -> dict:
+            privacy: str = "private", upload: bool = True,
+            profile: dict | None = None, use_cli: bool = False,
+            yt_client: "YouTubeClient | None" = None,
+            publish_at=None) -> dict:
+    """Produce one finished video and (optionally) upload it.
+
+    profile    — channel-profile dict overriding cfg["channel"] (lets the
+                 publish driver produce Hindi then Telugu from one config).
+    use_cli    — generate the script/SEO via the local `claude` CLI.
+    yt_client  — upload via this YouTubeClient instead of resolving one per
+                 language from env (so both languages can target one channel).
+    publish_at — optional datetime; schedules the upload to go public then.
+    """
     cfg = load_config()
-    channel = cfg.get("channel", {})
+    channel = profile or cfg.get("channel", {})
     language = channel.get("language", "hi")
     speaker = channel.get("voice_speaker", "anushka")
     outro = channel.get("outro_text", f"{channel.get('name', 'Subscribe')} 🔔")
@@ -69,7 +82,7 @@ def produce(reuse_script: Path | None = None,
     work.mkdir(parents=True, exist_ok=True)
     klipr = KliprClient(os.environ["KLIPR_API_KEY"])
 
-    script = load_or_generate_script(work, reuse_script, channel)
+    script = load_or_generate_script(work, reuse_script, channel, use_cli=use_cli)
     print(f"script: {script.title} ({len(script.scenes)} scenes)")
 
     # Generation mode: "image" (Flux still + ken-burns zoom, default) or
@@ -146,12 +159,15 @@ def produce(reuse_script: Path | None = None,
 
     result = {"work": str(work), **meta, "youtube": None}
     if upload:
-        yt = youtube_for(language)
+        # Prefer an explicitly-passed channel client (publish driver routes both
+        # languages to the single TheStoryBoardz channel); else resolve per-lang.
+        yt = yt_client or youtube_for(language)
         if yt is None:
             result["youtube"] = "skipped: no channel creds (set YOUTUBE_CLIENT_ID/SECRET/REFRESH_TOKEN_<LANG>)"
         else:
             vid = yt.upload_from_file(final, meta["title"], description,
-                                      tags=tags, privacy=privacy, language=language)
+                                      tags=tags, privacy=privacy, language=language,
+                                      publish_at=publish_at)
             try:
                 yt.set_thumbnail(vid, thumb)
             except Exception as e:
