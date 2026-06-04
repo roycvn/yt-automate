@@ -90,7 +90,16 @@ def make_and_upload_short(res: dict, lang: str, privacy: str,
         if not final or not Path(final).exists():
             return {**out, "error": "no final video to clip"}
         short_dir = Path(res["work"]) / "short"
-        short = make_short(Path(final), short_dir)
+        # Prefer the un-captioned master + ASS so the Short burns its own
+        # vertically-fitted captions (no edge-clipped wide captions).
+        uncap = res.get("uncaptioned")
+        ass_path = res.get("ass_path")
+        ass_text = (Path(ass_path).read_text(encoding="utf-8")
+                    if ass_path and Path(ass_path).exists() else None)
+        short = make_short(
+            Path(final), short_dir,
+            uncaptioned=Path(uncap) if uncap and Path(uncap).exists() else None,
+            ass_text=ass_text)
         meta = short_metadata(res)
         out.update({"short": str(short), "title": meta["title"]})
         if yt is None:

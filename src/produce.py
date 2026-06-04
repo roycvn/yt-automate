@@ -154,7 +154,10 @@ def produce(reuse_script: Path | None = None,
             "final": str(final), "thumbnail": str(thumb)}
     (work / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2))
 
-    result = {"work": str(work), **meta, "youtube": None}
+    # Expose the un-captioned master + ASS so a derived Short can burn its own
+    # vertically-fitted captions instead of cropping the wide burned-in ones.
+    result = {"work": str(work), **meta, "youtube": None,
+              "uncaptioned": str(finished), "ass_path": str(work / "captions.ass")}
     if upload:
         # Prefer an explicitly-passed channel client (publish driver routes both
         # languages to the single TheStoryBoardz channel); else resolve per-lang.
