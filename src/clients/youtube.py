@@ -41,6 +41,34 @@ class YouTubeClient:
         )
         return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
+    def update_channel_branding(self, *, description: str | None = None,
+                                keywords: str | None = None,
+                                country: str | None = None,
+                                default_language: str | None = None) -> dict:
+        """Update the channel's About description + hidden keywords + country.
+
+        NOTE: needs an OAuth token minted with the broader
+        'https://www.googleapis.com/auth/youtube' scope (the upload-only token
+        will 403). Re-run scripts/youtube_auth.py with that scope to enable.
+        """
+        svc = self._service()
+        mine = svc.channels().list(part="id,brandingSettings", mine=True).execute()
+        ch = mine["items"][0]
+        cid = ch["id"]
+        bs = ch.get("brandingSettings", {})
+        chan = bs.setdefault("channel", {})
+        if description is not None:
+            chan["description"] = description[:1000]
+        if keywords is not None:
+            chan["keywords"] = keywords           # space-separated; quote phrases
+        if country is not None:
+            chan["country"] = country
+        if default_language is not None:
+            chan["defaultLanguage"] = default_language
+        return svc.channels().update(
+            part="brandingSettings",
+            body={"id": cid, "brandingSettings": bs}).execute()
+
     def set_thumbnail(self, video_id: str, image_path) -> None:
         from googleapiclient.http import MediaFileUpload
         media = MediaFileUpload(str(image_path), mimetype="image/png")
