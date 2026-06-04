@@ -129,6 +129,36 @@ def _strip_fence(text: str) -> str:
     return text.strip()
 
 
+def _parse_script_json(text: str) -> dict:
+    """Parse the model's JSON, recovering from a truncated scene array.
+
+    Long-form generation can stop mid-`scenes` if it hits the output ceiling,
+    leaving an unparseable tail. Rather than fail the whole video, salvage the
+    complete scenes already produced by closing the array/object at the last
+    well-formed scene object (`...}` followed by `,` or `]`).
+    """
+    cleaned = _strip_fence(text)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        pass
+    # Salvage: cut to the last complete scene object and re-close the JSON.
+    last = cleaned.rfind("}")
+    while last != -1:
+        candidate = cleaned[:last + 1] + "]}"
+        try:
+            data = json.loads(candidate)
+            if data.get("scenes"):
+                print(f"  WARN: script JSON truncated; salvaged "
+                      f"{len(data['scenes'])} complete scene(s)")
+                return data
+        except json.JSONDecodeError:
+            pass
+        last = cleaned.rfind("}", 0, last)
+    # Re-raise the original error if nothing salvageable.
+    return json.loads(cleaned)
+
+
 def generate_script(channel: dict | None = None, theme: str | None = None,
                     model: str = DEFAULT_MODEL, api_key: str | None = None,
                     use_cli: bool = False) -> StoryScript:
@@ -152,12 +182,12 @@ def generate_script(channel: dict | None = None, theme: str | None = None,
     if text is None:
         from anthropic import Anthropic
         client = Anthropic(api_key=api_key or os.environ["ANTHROPIC_API_KEY"])
-        msg = client.messages.create(model=model, max_tokens=16000, system=system,
+        msg = client.messages.create(model=model, max_tokens=32000, system=system,
                                      messages=[{"role": "user", "content": user}])
         text = "".join(b.text for b in msg.content
                        if getattr(b, "type", None) == "text").strip()
 
-    data = json.loads(_strip_fence(text))
+    data = _parse_script_json(text)
 
     th = data.get("thumbnail", {})
     return StoryScript(

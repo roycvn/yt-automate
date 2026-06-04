@@ -11,8 +11,13 @@ Contract: `complete(prompt)` returns the model's text response. Raises
 """
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
+
+# Long-form scripts (40 scenes, ~3.5k words) can take many minutes to generate;
+# the old 300s default timed out. Allow an env override for headless/cron runs.
+DEFAULT_TIMEOUT = int(os.environ.get("CLAUDE_CLI_TIMEOUT", "900"))
 
 
 class ClaudeCliError(RuntimeError):
@@ -24,7 +29,8 @@ def cli_available() -> bool:
     return shutil.which("claude") is not None
 
 
-def complete(prompt: str, *, model: str | None = None, timeout: int = 300) -> str:
+def complete(prompt: str, *, model: str | None = None,
+             timeout: int = DEFAULT_TIMEOUT) -> str:
     """Send one prompt to the claude CLI in headless mode and return its text.
 
     Uses `claude -p <prompt> --output-format text`, which prints only the
