@@ -27,17 +27,20 @@ class YouTubeClient:
         self.client_secret = client_secret
         self.refresh_token = refresh_token
 
-    def _service(self):
+    def _service(self, scopes: list[str] | None = None):
         from google.oauth2.credentials import Credentials
         from googleapiclient.discovery import build
 
+        # The scope passed here is re-requested at token refresh, so it must
+        # match what the refresh token was actually granted — passing a scope
+        # the token doesn't hold yields 'invalid_scope'. Default = upload-only.
         creds = Credentials(
             token=None,
             refresh_token=self.refresh_token,
             client_id=self.client_id,
             client_secret=self.client_secret,
             token_uri="https://oauth2.googleapis.com/token",
-            scopes=[UPLOAD_SCOPE],
+            scopes=scopes or [UPLOAD_SCOPE],
         )
         return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
@@ -51,7 +54,7 @@ class YouTubeClient:
         'https://www.googleapis.com/auth/youtube' scope (the upload-only token
         will 403). Re-run scripts/youtube_auth.py with that scope to enable.
         """
-        svc = self._service()
+        svc = self._service(scopes=["https://www.googleapis.com/auth/youtube"])
         mine = svc.channels().list(part="id,brandingSettings", mine=True).execute()
         ch = mine["items"][0]
         cid = ch["id"]
