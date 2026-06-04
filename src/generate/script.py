@@ -46,10 +46,16 @@ Write ONE original, 100% new LONG-FORM video for this channel ({scenes} scenes,
 **~20-25 minutes** of narration total). Never copy existing works, names, or
 plots. Open with a strong hook, sustain interest with rising tension and
 mini-cliffhangers, and land a satisfying ending appropriate to the niche.
-Narration must be natural spoken {language_name}.
+
+LANGUAGE: Write each scene's `narration` in fluent, natural **English** — it is
+translated to {language_name} afterward for the voiceover, so write it as a
+polished English story (this yields cleaner, more grammatical {language_name}
+than writing the script directly in {language_name}). BUT the `title`,
+`title_translit`, `description`, `tags` and thumbnail `hook` MUST still be in
+{language_name} for local SEO.
 
 LENGTH IS CRITICAL — this is a long story, not a short. Each scene's `narration`
-must be a SUBSTANTIAL paragraph of **4-7 full sentences (~70-100 spoken words)**
+must be a SUBSTANTIAL paragraph of **4-7 full sentences (~70-100 words)**
 that genuinely advances the plot (new action, dialogue, or revelation — never
 filler or repetition). Across all {scenes} scenes this should total
 ~2800-3600 words. Do not summarize or rush the ending; pace it like a 20-minute
@@ -76,7 +82,7 @@ Return ONLY valid JSON, no prose:
               'bright warm, appetizing'>"
   }},
   "scenes": [
-    {{"id": 1, "narration": "<4-7 sentences, ~70-100 spoken words>",
+    {{"id": 1, "narration": "<4-7 sentences in ENGLISH, ~70-100 words>",
       "image_prompt": "<art-style prefix + this scene, detailed>"}}
   ]
 }}"""
@@ -159,6 +165,72 @@ def _parse_script_json(text: str) -> dict:
     return json.loads(cleaned)
 
 
+def _complete(prompt: str, *, use_cli: bool, model: str, api_key: str | None) -> str:
+    """Run one prompt via the claude CLI (preferred) with an API fallback."""
+    if use_cli:
+        try:
+            from ..clients import claude_cli
+            if claude_cli.cli_available():
+                return claude_cli.complete(prompt)
+        except Exception as e:  # noqa: BLE001
+            print(f"  claude CLI failed ({e}); falling back to API")
+    from anthropic import Anthropic
+    client = Anthropic(api_key=api_key or os.environ["ANTHROPIC_API_KEY"])
+    msg = client.messages.create(model=model, max_tokens=32000,
+                                 messages=[{"role": "user", "content": prompt}])
+    return "".join(b.text for b in msg.content
+                   if getattr(b, "type", None) == "text").strip()
+
+
+def _json_array(text: str) -> list:
+    """Extract a JSON array from a model response (handles fences/prose)."""
+    t = text.strip()
+    if t.startswith("```"):
+        t = t.split("```", 2)[1]
+        if t.lstrip().lower().startswith("json"):
+            t = t.lstrip()[4:]
+    i, j = t.find("["), t.rfind("]")
+    if i != -1 and j != -1 and j > i:
+        t = t[i:j + 1]
+    return json.loads(t)
+
+
+def translate_narrations(narrations: list[str], language_name: str, *,
+                         use_cli: bool, model: str, api_key: str | None) -> list[str]:
+    """Translate English scene narrations into natural spoken `language_name`.
+
+    Batched into one call for consistent voice/flow; on any parse or count
+    mismatch, falls back to translating scene-by-scene so one bad scene never
+    breaks the whole video.
+    """
+    n = len(narrations)
+    sys = (f"You are a professional {language_name} translator for emotional "
+           f"horror-story voiceovers. Translate each English narration into "
+           f"natural, idiomatic, SPOKEN {language_name} in its native script. "
+           f"Preserve meaning, tone, suspense and roughly the same length. Do "
+           f"NOT merge, split, add or drop items. Return ONLY a JSON array of "
+           f"exactly {n} strings in the same order — no prose, no keys.")
+    try:
+        out = _json_array(_complete(sys + "\n\n" + json.dumps(narrations, ensure_ascii=False),
+                                    use_cli=use_cli, model=model, api_key=api_key))
+        if isinstance(out, list) and len(out) == n and all(isinstance(s, str) and s.strip() for s in out):
+            return out
+        print(f"  WARN: batch translation returned {len(out) if isinstance(out, list) else '?'}"
+              f"/{n}; falling back to per-scene")
+    except Exception as e:  # noqa: BLE001
+        print(f"  WARN: batch translation failed ({e}); per-scene fallback")
+
+    result: list[str] = []
+    one = (f"Translate this English horror-story narration into natural, spoken "
+           f"{language_name} (native script). Return ONLY the translation, no quotes, no prose:\n\n")
+    for s in narrations:
+        try:
+            result.append(_complete(one + s, use_cli=use_cli, model=model, api_key=api_key).strip())
+        except Exception:  # noqa: BLE001 — keep English rather than abort
+            result.append(s)
+    return result
+
+
 def generate_script(channel: dict | None = None, theme: str | None = None,
                     model: str = DEFAULT_MODEL, api_key: str | None = None,
                     use_cli: bool = False) -> StoryScript:
@@ -188,6 +260,18 @@ def generate_script(channel: dict | None = None, theme: str | None = None,
                        if getattr(b, "type", None) == "text").strip()
 
     data = _parse_script_json(text)
+    scenes = [Scene(**s) for s in data["scenes"]]
+
+    # Narration is authored in English for cleaner grammar, then translated into
+    # the channel language for the voiceover + captions. Skip for English channels.
+    lang = (profile.get("language") or "").lower()
+    if lang and lang != "en":
+        lang_name = profile.get("language_name") or lang
+        print(f"  translating {len(scenes)} scene narrations -> {lang_name}")
+        translated = translate_narrations([s.narration for s in scenes], lang_name,
+                                          use_cli=use_cli, model=model, api_key=api_key)
+        for sc, t in zip(scenes, translated):
+            sc.narration = t
 
     th = data.get("thumbnail", {})
     return StoryScript(
@@ -195,5 +279,5 @@ def generate_script(channel: dict | None = None, theme: str | None = None,
         description=data["description"], tags=data["tags"],
         thumbnail=ThumbnailConcept(subject=th.get("subject", ""),
                                    hook=th.get("hook", ""), mood=th.get("mood", "")),
-        scenes=[Scene(**s) for s in data["scenes"]],
+        scenes=scenes,
     )
