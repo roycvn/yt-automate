@@ -40,7 +40,11 @@ KEYWORDS = (
 def main() -> None:
     cid = os.environ["YOUTUBE_CLIENT_ID"]
     sec = os.environ["YOUTUBE_CLIENT_SECRET"]
-    tok = os.environ.get("YOUTUBE_REFRESH_TOKEN") or os.environ["YOUTUBE_REFRESH_TOKEN_HINDI"]
+    # Prefer a dedicated broad-scope token so the upload-only pipeline token
+    # stays untouched. Falls back to the shared tokens if you reused one.
+    tok = (os.environ.get("YOUTUBE_REFRESH_TOKEN_MANAGE")
+           or os.environ.get("YOUTUBE_REFRESH_TOKEN")
+           or os.environ["YOUTUBE_REFRESH_TOKEN_HINDI"])
     yt = YouTubeClient(cid, sec, tok)
     res = yt.update_channel_branding(
         description=DESCRIPTION, keywords=KEYWORDS, country="IN", default_language="hi")

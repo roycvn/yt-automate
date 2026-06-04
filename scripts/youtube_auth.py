@@ -20,7 +20,13 @@ import os
 
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+# Default: upload-only (what the publish pipeline needs). Override to mint a
+# broader token (e.g. for channel-branding SEO) via:
+#   YOUTUBE_OAUTH_SCOPE="https://www.googleapis.com/auth/youtube" python scripts/youtube_auth.py
+# Accepts a space- or comma-separated list.
+SCOPES = os.environ.get(
+    "YOUTUBE_OAUTH_SCOPE", "https://www.googleapis.com/auth/youtube.upload"
+).replace(",", " ").split()
 
 
 def main() -> None:
