@@ -28,7 +28,7 @@ DEFAULT_PROFILE = {
     "audience": "general audience",
     "format": "narrated story with a strong hook and a satisfying payoff",
     "art_style": "cinematic, high quality, consistent style across scenes",
-    "scenes": 40,
+    "scenes": 54,
 }
 
 SYSTEM_TEMPLATE = """You are a scriptwriter + creative director for the YouTube
@@ -55,11 +55,13 @@ than writing the script directly in {language_name}). BUT the `title`,
 {language_name} for local SEO.
 
 LENGTH IS CRITICAL — this is a long story, not a short. Each scene's `narration`
-must be a SUBSTANTIAL paragraph of **4-7 full sentences (~70-100 words)**
+must be a SUBSTANTIAL paragraph of **5-8 full sentences (~85-110 words)**
 that genuinely advances the plot (new action, dialogue, or revelation — never
 filler or repetition). Across all {scenes} scenes this should total
-~2800-3600 words. Do not summarize or rush the ending; pace it like a 20-minute
-narrated story with a slow build and a chilling final twist.
+~4600-5400 words. The English here is translated into a more compact target
+language, so err LONGER — aim high to land a ~20+ minute finished video. Do not
+summarize or rush the ending; pace it like a 20+ minute narrated story with a
+slow build and a chilling final twist.
 
 Also design a THUMBNAIL CONCEPT that best sells THIS specific video: pick the
 single most click-worthy visual subject from the story and a 2-5 word hook.
@@ -82,7 +84,7 @@ Return ONLY valid JSON, no prose:
               'bright warm, appetizing'>"
   }},
   "scenes": [
-    {{"id": 1, "narration": "<4-7 sentences in ENGLISH, ~70-100 words>",
+    {{"id": 1, "narration": "<5-8 sentences in ENGLISH, ~85-110 words>",
       "image_prompt": "<art-style prefix + this scene, detailed>"}}
   ]
 }}"""
