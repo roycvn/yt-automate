@@ -46,7 +46,7 @@ def _ass_header(font: str) -> str:
         "[V4+ Styles]\n"
         "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, "
         "Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        f"Style: Caption,{font},64,&H00FFFFFF,&H00000000,&H64000000,1,0,1,3,2,2,80,80,90,1\n"
+        f"Style: Caption,{font},64,&H00FFFFFF,&H00000000,&H64000000,1,0,1,2,1,2,80,80,90,1\n"
         f"Style: Title,{font},120,&H0000D7FF,&H00101010,&H96000000,1,0,1,6,5,5,80,80,80,1\n\n"
         "[Events]\n"
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
