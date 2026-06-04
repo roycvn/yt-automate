@@ -20,7 +20,8 @@ from .generate.script import generate_script, StoryScript, Scene, ThumbnailConce
 from .generate.images import generate_scene_images
 from .generate.videos import generate_scene_videos
 from .generate.voice import synthesize_scenes
-from .generate.finishing import build_finished_skeleton, player_safe, overlay_logos
+from .generate.finishing import (build_finished_skeleton, player_safe,
+                                  overlay_logos, burn_captions_local)
 from .config import load_config
 from .generate.thumbnail import make_thumbnail
 from .generate import seo
@@ -111,13 +112,9 @@ def produce(reuse_script: Path | None = None,
         intro_title=script.title, outro_text=outro, language=language,
         scene_videos=scene_videos,
         music_mood=getattr(script.thumbnail, "mood", "") or "")
-    url = upload_and_sign(finished, f"produce/{work.name}.mp4")
-    res = asyncio.run(klipr.caption_burn(url, ass, watermark=False))
-    import httpx
-    raw = work / "captioned.mp4"
-    with httpx.stream("GET", res.download_url, timeout=600) as r:
-        r.raise_for_status()
-        raw.write_bytes(r.read())
+    # Burn captions locally with libass — no Supabase/klipr upload, so long
+    # (20-min) videos that exceed the upload size limit still get captions.
+    raw = burn_captions_local(finished, ass, work / "captioned.mp4")
     # Brand overlays: Klipr top-right (unless premium); channel logo only on the
     # real video (windowed between intro end and body end).
     premium = bool(channel.get("premium"))

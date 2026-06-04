@@ -11,3 +11,4 @@ assets/watermark/*.png
 *.srt
 artifacts/
 logs/
+/bin/

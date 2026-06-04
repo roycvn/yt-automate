@@ -7,6 +7,8 @@ the silent video skeleton + audio bed.
 """
 from __future__ import annotations
 
+import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -35,6 +37,39 @@ BG = "0x0A0A12"  # near-black, slight blue
 
 def _run(cmd: list[str]) -> None:
     subprocess.run(cmd, check=True, capture_output=True)
+
+
+# A libass-enabled ffmpeg for burning ASS captions locally (no upload to klipr/
+# Supabase). Resolution order: $FFMPEG_LIBASS, repo ./bin/ffmpeg, then PATH.
+ROOT = Path(__file__).resolve().parent.parent.parent
+FONTS_DIR = str(Path.home() / "Library" / "Fonts")
+
+
+def _libass_ffmpeg() -> str:
+    cand = os.environ.get("FFMPEG_LIBASS") or str(ROOT / "bin" / "ffmpeg")
+    if Path(cand).exists():
+        return cand
+    return shutil.which("ffmpeg") or "ffmpeg"
+
+
+def burn_captions_local(video: Path, ass_text: str, out: Path) -> Path:
+    """Burn an ASS subtitle stream onto `video` locally via libass.
+
+    Replaces the upload-to-Supabase + klipr caption-burn round-trip, so long
+    videos that exceed the upload size limit still get captions. Uses the
+    installed Noto Indic fonts (fontsdir) so Devanagari/Telugu shape correctly.
+    """
+    ass_path = out.parent / "captions.ass"
+    ass_path.write_text(ass_text, encoding="utf-8")
+    # ffmpeg filter args: escape ':' and '\' in paths for the filtergraph.
+    esc = lambda p: str(p).replace("\\", "\\\\").replace(":", r"\:")
+    vf = f"ass=filename='{esc(ass_path)}':fontsdir='{esc(FONTS_DIR)}'"
+    subprocess.run(
+        [_libass_ffmpeg(), "-y", "-loglevel", "error", "-i", str(video),
+         "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(out)],
+        check=True)
+    return out
 
 
 def _card(out: Path, dur: float, image: Path | None = None,
