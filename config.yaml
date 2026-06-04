@@ -112,6 +112,9 @@ storage:
 # root; positions: top-left/top-right/top-center/mid-left/mid-right/
 # bottom-left/bottom-right/bottom-center. scale = fraction of video width.
 branding:
+  # Branded bumper prepended to every video (TheStoryBoardz intro). Set to ""
+  # or remove to fall back to a generated Flux title card.
+  intro: assets/intro.mp4
   logos:
     - path: assets/logos/klipr.png            # "Made with Klipr"
       position: top-right

@@ -107,10 +107,17 @@ def produce(reuse_script: Path | None = None,
                                language=language, speaker=speaker)
     print("voice done")
 
+    # Branded TheStoryBoardz bumper (config.yaml branding.intro) prepended to
+    # every video; falls back to a generated title card if the file is missing.
+    intro_rel = cfg.get("branding", {}).get("intro")
+    intro_file = (ROOT / intro_rel) if intro_rel else None
+    use_intro = bool(intro_file and intro_file.exists())
     finished, ass, meta = build_finished_skeleton(
         script.scenes, images, audios, work / "finish",
         intro_title=script.title, outro_text=outro, language=language,
         scene_videos=scene_videos,
+        intro_mode=("upload" if use_intro else "generate"),
+        intro_path=(intro_file if use_intro else None),
         music_mood=getattr(script.thumbnail, "mood", "") or "")
     # Burn captions locally with libass — no Supabase/klipr upload, so long
     # (20-min) videos that exceed the upload size limit still get captions.
