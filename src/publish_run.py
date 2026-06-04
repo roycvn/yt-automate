@@ -39,6 +39,7 @@ from pathlib import Path
 from .config import load_config
 from .clients.youtube import YouTubeClient
 from .produce import produce
+from .generate.shorts import make_short, short_metadata
 
 ROOT = Path(__file__).resolve().parent.parent
 QUOTA_UPLOADS_PER_DAY = 6  # ~10k units / 1600 per insert on a default project
@@ -76,14 +77,47 @@ def profile_for_language(cfg: dict, lang: str) -> dict:
     return base
 
 
+def make_and_upload_short(res: dict, lang: str, privacy: str,
+                          yt: YouTubeClient | None) -> dict:
+    """Derive a vertical Short from a produced long video and upload it.
+
+    Reuses the already-rendered, captioned master (no extra image/TTS spend).
+    Returns a result dict; never raises (a Short failure must not abort the run).
+    """
+    out = {"language": lang, "kind": "short", "parent": res.get("work")}
+    try:
+        final = res.get("final")
+        if not final or not Path(final).exists():
+            return {**out, "error": "no final video to clip"}
+        short_dir = Path(res["work"]) / "short"
+        short = make_short(Path(final), short_dir)
+        meta = short_metadata(res)
+        out.update({"short": str(short), "title": meta["title"]})
+        if yt is None:
+            out["youtube"] = "skipped: no channel creds"
+            return out
+        vid = yt.upload_from_file(short, meta["title"], meta["description"],
+                                  tags=meta["tags"], privacy=privacy, language=lang)
+        out["youtube"] = {"video_id": vid, "url": f"https://youtu.be/{vid}"}
+        print(f"  short uploaded: {out['youtube']['url']}")
+    except Exception as e:  # noqa: BLE001
+        out["error"] = str(e)[:500]
+        print(f"  short FAILED: {e}")
+    return out
+
+
 def run() -> dict:
     cfg = load_config()
     langs = _env_list("YTA_LANGS", [str(x) for x in cfg.get("languages", ["hi", "te"])])
     per_lang = int(os.environ.get("YTA_PER_LANG", "1"))
     privacy = os.environ.get("YTA_PRIVACY", cfg.get("publish", {}).get("initial_privacy", "private"))
     use_cli = os.environ.get("YTA_USE_CLI", "1") not in ("0", "false", "False", "")
+    shorts = os.environ.get("YTA_SHORTS", "1") not in ("0", "false", "False", "")
 
-    total = per_lang * len(langs)
+    # Each long video can spawn one Short, and a Short is its own videos.insert
+    # (~1600 units) — so it shares the same daily quota as the long videos.
+    per_long = (2 if shorts else 1)
+    total = per_lang * len(langs) * per_long
     if total > QUOTA_UPLOADS_PER_DAY and privacy != "private":
         # private uploads to publishAt later still cost the same insert quota,
         # so warn regardless — but only block-warn loudly for public bursts.
@@ -110,7 +144,12 @@ def run() -> dict:
                     yt_client=yt,
                 )
                 res["language"] = lang
+                res["kind"] = "long"
                 results.append(res)
+                # Spin a Short out of the freshly-rendered long master.
+                if shorts:
+                    print(f"=== Cutting Short for {label} ===")
+                    results.append(make_and_upload_short(res, lang, privacy, yt))
             except Exception as e:  # one failure shouldn't abort the whole run
                 print(f"  {label} FAILED: {e}")
                 results.append({"language": lang, "error": str(e)[:500]})
@@ -122,6 +161,7 @@ def run() -> dict:
         "run_at": datetime.now(timezone.utc).isoformat(),
         "langs": langs,
         "per_lang": per_lang,
+        "shorts": shorts,
         "privacy": privacy,
         "use_cli": use_cli,
         "results": results,

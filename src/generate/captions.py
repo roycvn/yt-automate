@@ -73,6 +73,24 @@ def _event(start: float, end: float, style: str, text: str) -> str:
     return f"Dialogue: 0,{_ts(start)},{_ts(end)},{style},,0,0,0,,{text}"
 
 
+# Cap how many words sit on screen at once. Long-form scenes carry 70-100 word
+# paragraphs; showing a whole sentence makes a caption linger for many seconds,
+# which reads as the same words "repeating"/overlapping the next line. Splitting
+# each sentence into short reading chunks keeps captions in sync with speech.
+_MAX_WORDS_PER_CUE = 7
+# Small gap between consecutive cues so two lines never share a frame (libass
+# rounding at a shared boundary could otherwise flash both at once).
+_CUE_GAP = 0.04
+
+
+def _chunk_words(text: str, max_words: int = _MAX_WORDS_PER_CUE) -> list[str]:
+    """Split one sentence into <=max_words reading chunks on word boundaries."""
+    words = text.split()
+    if not words:
+        return []
+    return [" ".join(words[i:i + max_words]) for i in range(0, len(words), max_words)]
+
+
 def build_ass(scenes: list, audio_paths: list[Path], *,
               intro_s: float, outro_s: float,
               intro_title: str, outro_text: str,
@@ -103,12 +121,17 @@ def build_ass(scenes: list, audio_paths: list[Path], *,
         if not sc.narration.strip():
             t += dur  # advance the timeline but emit no caption (muted scene)
             continue
+        # Break the scene into short reading cues (phrase-level), then time each
+        # cue proportionally to its character share of the scene's audio. Cues
+        # are strictly sequential with a tiny gap, so none overlap the next.
         sentences = _split_sentences(sc.narration) or [sc.narration]
-        total_chars = sum(len(s) for s in sentences) or 1
+        cues = [c for sent in sentences for c in _chunk_words(sent)] or [sc.narration]
+        total_chars = sum(len(c) for c in cues) or 1
         ct = t
-        for sent in sentences:
-            seg = dur * (len(sent) / total_chars)
-            events.append(_event(ct, ct + seg, "Caption", sent))
+        for cue in cues:
+            seg = dur * (len(cue) / total_chars)
+            end = ct + max(seg - _CUE_GAP, 0.30)
+            events.append(_event(ct, min(end, t + dur), "Caption", cue))
             ct += seg
         t += dur
 

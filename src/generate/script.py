@@ -28,7 +28,7 @@ DEFAULT_PROFILE = {
     "audience": "general audience",
     "format": "narrated story with a strong hook and a satisfying payoff",
     "art_style": "cinematic, high quality, consistent style across scenes",
-    "scenes": 16,
+    "scenes": 40,
 }
 
 SYSTEM_TEMPLATE = """You are a scriptwriter + creative director for the YouTube
@@ -42,10 +42,18 @@ CHANNEL PROFILE
 - Narration language: {language_name}
 
 TASK
-Write ONE original, 100% new video for this channel ({scenes} scenes,
-~3-5 min narrated). Never copy existing works, names, or plots. Open with a
-strong hook, sustain interest, and land a satisfying ending appropriate to the
-niche. Narration must be natural spoken {language_name}.
+Write ONE original, 100% new LONG-FORM video for this channel ({scenes} scenes,
+**~20-25 minutes** of narration total). Never copy existing works, names, or
+plots. Open with a strong hook, sustain interest with rising tension and
+mini-cliffhangers, and land a satisfying ending appropriate to the niche.
+Narration must be natural spoken {language_name}.
+
+LENGTH IS CRITICAL — this is a long story, not a short. Each scene's `narration`
+must be a SUBSTANTIAL paragraph of **4-7 full sentences (~70-100 spoken words)**
+that genuinely advances the plot (new action, dialogue, or revelation — never
+filler or repetition). Across all {scenes} scenes this should total
+~2800-3600 words. Do not summarize or rush the ending; pace it like a 20-minute
+narrated story with a slow build and a chilling final twist.
 
 Also design a THUMBNAIL CONCEPT that best sells THIS specific video: pick the
 single most click-worthy visual subject from the story and a 2-5 word hook.
@@ -68,7 +76,7 @@ Return ONLY valid JSON, no prose:
               'bright warm, appetizing'>"
   }},
   "scenes": [
-    {{"id": 1, "narration": "<1-3 sentences>",
+    {{"id": 1, "narration": "<4-7 sentences, ~70-100 spoken words>",
       "image_prompt": "<art-style prefix + this scene, detailed>"}}
   ]
 }}"""
@@ -144,7 +152,7 @@ def generate_script(channel: dict | None = None, theme: str | None = None,
     if text is None:
         from anthropic import Anthropic
         client = Anthropic(api_key=api_key or os.environ["ANTHROPIC_API_KEY"])
-        msg = client.messages.create(model=model, max_tokens=8000, system=system,
+        msg = client.messages.create(model=model, max_tokens=16000, system=system,
                                      messages=[{"role": "user", "content": user}])
         text = "".join(b.text for b in msg.content
                        if getattr(b, "type", None) == "text").strip()
