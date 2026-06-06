@@ -22,10 +22,14 @@ UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
 class YouTubeClient:
     UPLOAD_COST = 1600
 
-    def __init__(self, client_id: str, client_secret: str, refresh_token: str):
+    def __init__(self, client_id: str, client_secret: str, refresh_token: str,
+                 scope: str = UPLOAD_SCOPE):
         self.client_id = client_id
         self.client_secret = client_secret
         self.refresh_token = refresh_token
+        # The scope the refresh token was granted — re-requested at refresh, so
+        # it must match (a broad-scope token 403s if asked for upload-only here).
+        self.scope = scope
 
     def _service(self, scopes: list[str] | None = None):
         from google.oauth2.credentials import Credentials
@@ -40,7 +44,7 @@ class YouTubeClient:
             client_id=self.client_id,
             client_secret=self.client_secret,
             token_uri="https://oauth2.googleapis.com/token",
-            scopes=scopes or [UPLOAD_SCOPE],
+            scopes=scopes or [self.scope],
         )
         return build("youtube", "v3", credentials=creds, cache_discovery=False)
 

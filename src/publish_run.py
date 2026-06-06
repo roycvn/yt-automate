@@ -55,6 +55,13 @@ def resolve_channel_client() -> YouTubeClient | None:
     """One YouTubeClient for TheStoryBoardz, shared by every language."""
     cid = os.environ.get("YOUTUBE_CLIENT_ID")
     sec = os.environ.get("YOUTUBE_CLIENT_SECRET")
+    # Prefer the broad-scope MANAGE token (TheStoryBoardz) — it can upload AND
+    # outlived the upload-only tokens, which Google revoked. Use the matching
+    # scope so the refresh doesn't 403 with invalid_scope.
+    manage = os.environ.get("YOUTUBE_REFRESH_TOKEN_MANAGE")
+    if cid and sec and manage:
+        return YouTubeClient(cid, sec, manage,
+                             scope="https://www.googleapis.com/auth/youtube")
     tok = os.environ.get("YOUTUBE_REFRESH_TOKEN") or os.environ.get(
         "YOUTUBE_REFRESH_TOKEN_HINDI"
     )

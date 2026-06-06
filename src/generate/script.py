@@ -176,12 +176,23 @@ def _complete(prompt: str, *, use_cli: bool, model: str, api_key: str | None) ->
                 return claude_cli.complete(prompt)
         except Exception as e:  # noqa: BLE001
             print(f"  claude CLI failed ({e}); falling back to API")
+    return _api_complete(model, api_key, messages=[{"role": "user", "content": prompt}])
+
+
+def _api_complete(model: str, api_key: str | None, *, system: str | None = None,
+                  messages: list, max_tokens: int = 32000) -> str:
+    """Anthropic API call via streaming. Large max_tokens (long-form scripts)
+    can exceed the SDK's 10-minute non-streaming cap, so we always stream."""
     from anthropic import Anthropic
     client = Anthropic(api_key=api_key or os.environ["ANTHROPIC_API_KEY"])
-    msg = client.messages.create(model=model, max_tokens=32000,
-                                 messages=[{"role": "user", "content": prompt}])
-    return "".join(b.text for b in msg.content
-                   if getattr(b, "type", None) == "text").strip()
+    kwargs = {"model": model, "max_tokens": max_tokens, "messages": messages}
+    if system is not None:
+        kwargs["system"] = system
+    text = ""
+    with client.messages.stream(**kwargs) as stream:
+        for chunk in stream.text_stream:
+            text += chunk
+    return text.strip()
 
 
 def _json_array(text: str) -> list:
@@ -254,12 +265,8 @@ def generate_script(channel: dict | None = None, theme: str | None = None,
             text = None
 
     if text is None:
-        from anthropic import Anthropic
-        client = Anthropic(api_key=api_key or os.environ["ANTHROPIC_API_KEY"])
-        msg = client.messages.create(model=model, max_tokens=32000, system=system,
-                                     messages=[{"role": "user", "content": user}])
-        text = "".join(b.text for b in msg.content
-                       if getattr(b, "type", None) == "text").strip()
+        text = _api_complete(model, api_key, system=system,
+                             messages=[{"role": "user", "content": user}])
 
     data = _parse_script_json(text)
     scenes = [Scene(**s) for s in data["scenes"]]
