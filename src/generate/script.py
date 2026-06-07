@@ -280,7 +280,21 @@ def generate_script(channel: dict | None = None, theme: str | None = None,
         print(f"  script gen attempt {attempt + 1} unusable ({last_err}); retrying")
     if data is None:
         raise RuntimeError(f"script generation failed after retries: {last_err}")
-    scenes = [Scene(**s) for s in data["scenes"]]
+    # Build scenes defensively — an occasional scene omits image_prompt (or
+    # narration); fall back to the channel art-style prompt rather than crash.
+    art = profile.get("art_style", "cinematic, atmospheric, high quality")
+    scenes = []
+    for i, s in enumerate(data["scenes"], 1):
+        narration = (s.get("narration") or s.get("narration_hi") or "").strip()
+        image_prompt = (s.get("image_prompt") or "").strip() or \
+            f"{art}, atmospheric scene illustrating: {narration[:160] or 'the story'}"
+        if not narration and not s.get("image_prompt"):
+            continue  # wholly empty scene — skip
+        scenes.append(Scene(id=s.get("id", i), narration=narration,
+                            image_prompt=image_prompt,
+                            duration_seconds=s.get("duration_seconds")))
+    if not scenes:
+        raise RuntimeError("script generation produced no usable scenes")
 
     # Narration is authored in English for cleaner grammar, then translated into
     # the channel language for the voiceover + captions. Skip for English channels.
