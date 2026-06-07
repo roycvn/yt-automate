@@ -251,24 +251,35 @@ def generate_script(channel: dict | None = None, theme: str | None = None,
     system = SYSTEM_TEMPLATE.format(**profile)
     user = USER_TEMPLATE.format(theme=(theme + " ") if theme else "")
 
-    text: str | None = None
-    # Prefer the local `claude` CLI (bills the user's subscription, not the
-    # per-token API) when asked. Any CLI failure falls back to the API path so
-    # the pipeline never hard-fails on a missing/broken binary.
-    if use_cli:
+    # Generate + parse with retries — an occasional response is valid JSON but
+    # missing the scenes array (KeyError 'scenes'), which used to fail the whole
+    # video. Try the CLI first, then fall back to the API; retry on bad output.
+    data: dict | None = None
+    last_err: Exception | None = None
+    for attempt in range(3):
+        text: str | None = None
+        if use_cli and attempt == 0:
+            try:
+                from ..clients import claude_cli
+                if claude_cli.cli_available():
+                    text = claude_cli.complete(f"{system}\n\n{user}")
+            except Exception as e:  # noqa: BLE001 — fall back to API on any CLI error
+                print(f"  claude CLI script gen failed ({e}); falling back to API")
+                text = None
+        if text is None:
+            text = _api_complete(model, api_key, system=system,
+                                 messages=[{"role": "user", "content": user}])
         try:
-            from ..clients import claude_cli
-            if claude_cli.cli_available():
-                text = claude_cli.complete(f"{system}\n\n{user}")
-        except Exception as e:  # noqa: BLE001 — fall back to API on any CLI error
-            print(f"  claude CLI script gen failed ({e}); falling back to API")
-            text = None
-
-    if text is None:
-        text = _api_complete(model, api_key, system=system,
-                             messages=[{"role": "user", "content": user}])
-
-    data = _parse_script_json(text)
+            cand = _parse_script_json(text)
+            if cand.get("scenes") and cand.get("title"):
+                data = cand
+                break
+            last_err = ValueError("script JSON missing 'scenes'/'title'")
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+        print(f"  script gen attempt {attempt + 1} unusable ({last_err}); retrying")
+    if data is None:
+        raise RuntimeError(f"script generation failed after retries: {last_err}")
     scenes = [Scene(**s) for s in data["scenes"]]
 
     # Narration is authored in English for cleaner grammar, then translated into
