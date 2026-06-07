@@ -39,7 +39,7 @@ from pathlib import Path
 from .config import load_config
 from .clients.youtube import YouTubeClient
 from .produce import produce
-from .generate.shorts import make_short, short_metadata
+from .generate.shorts import make_short, short_metadata, short_windows
 
 ROOT = Path(__file__).resolve().parent.parent
 QUOTA_UPLOADS_PER_DAY = 6  # ~10k units / 1600 per insert on a default project
@@ -84,42 +84,63 @@ def profile_for_language(cfg: dict, lang: str) -> dict:
     return base
 
 
-def make_and_upload_short(res: dict, lang: str, privacy: str,
-                          yt: YouTubeClient | None) -> dict:
-    """Derive a vertical Short from a produced long video and upload it.
+def make_and_upload_shorts(res: dict, lang: str, privacy: str,
+                           yt: YouTubeClient | None, n: int = 2) -> list[dict]:
+    """Cut N vertical Shorts from a produced long video (distinct windows:
+    hook / middle / climax) with a punchy top hook, and upload each.
 
-    Reuses the already-rendered, captioned master (no extra image/TTS spend).
-    Returns a result dict; never raises (a Short failure must not abort the run).
+    Reuses the already-rendered master (no extra image/TTS spend). Returns one
+    result dict per Short; never raises (a Short failure must not abort the run).
     """
-    out = {"language": lang, "kind": "short", "parent": res.get("work")}
+    final = res.get("final")
+    if not final or not Path(final).exists():
+        return [{"language": lang, "kind": "short", "error": "no final video to clip"}]
+    short_dir = Path(res["work"]) / "short"
+    uncap = res.get("uncaptioned")
+    ass_path = res.get("ass_path")
+    ass_text = (Path(ass_path).read_text(encoding="utf-8")
+                if ass_path and Path(ass_path).exists() else None)
+    uncap_path = Path(uncap) if uncap and Path(uncap).exists() else None
+    hook = res.get("hook", "")
+    meta = short_metadata(res)
+
+    src_for_dur = uncap_path or Path(final)
+    starts = short_windows(_short_duration(src_for_dur), n)
+
+    results: list[dict] = []
+    for i, start_s in enumerate(starts, 1):
+        out = {"language": lang, "kind": "short", "parent": res.get("work"),
+               "part": i, "start_s": start_s}
+        try:
+            short = make_short(Path(final), short_dir, start_s=start_s,
+                               uncaptioned=uncap_path, ass_text=ass_text,
+                               hook_text=hook, name=f"short_{i}")
+            # Distinct titles so multiple Shorts from one video aren't dupes.
+            title = meta["title"] if len(starts) == 1 else \
+                f"{meta['title'][:80].rstrip()} ({i})"
+            out["title"] = title
+            if yt is None:
+                out["youtube"] = "skipped: no channel creds"
+                results.append(out); continue
+            vid = yt.upload_from_file(short, title, meta["description"],
+                                      tags=meta["tags"], privacy=privacy, language=lang)
+            out["youtube"] = {"video_id": vid, "url": f"https://youtu.be/{vid}"}
+            print(f"  short {i}/{len(starts)} uploaded: {out['youtube']['url']}")
+        except Exception as e:  # noqa: BLE001
+            out["error"] = str(e)[:500]
+            print(f"  short {i}/{len(starts)} FAILED: {e}")
+        results.append(out)
+    return results
+
+
+def _short_duration(p: Path) -> float:
+    import subprocess
     try:
-        final = res.get("final")
-        if not final or not Path(final).exists():
-            return {**out, "error": "no final video to clip"}
-        short_dir = Path(res["work"]) / "short"
-        # Prefer the un-captioned master + ASS so the Short burns its own
-        # vertically-fitted captions (no edge-clipped wide captions).
-        uncap = res.get("uncaptioned")
-        ass_path = res.get("ass_path")
-        ass_text = (Path(ass_path).read_text(encoding="utf-8")
-                    if ass_path and Path(ass_path).exists() else None)
-        short = make_short(
-            Path(final), short_dir,
-            uncaptioned=Path(uncap) if uncap and Path(uncap).exists() else None,
-            ass_text=ass_text)
-        meta = short_metadata(res)
-        out.update({"short": str(short), "title": meta["title"]})
-        if yt is None:
-            out["youtube"] = "skipped: no channel creds"
-            return out
-        vid = yt.upload_from_file(short, meta["title"], meta["description"],
-                                  tags=meta["tags"], privacy=privacy, language=lang)
-        out["youtube"] = {"video_id": vid, "url": f"https://youtu.be/{vid}"}
-        print(f"  short uploaded: {out['youtube']['url']}")
-    except Exception as e:  # noqa: BLE001
-        out["error"] = str(e)[:500]
-        print(f"  short FAILED: {e}")
-    return out
+        return float(subprocess.run(
+            ["ffprobe", "-v", "quiet", "-show_entries", "format=duration",
+             "-of", "csv=p=0", str(p)], capture_output=True, text=True).stdout.strip())
+    except Exception:
+        return 0.0
 
 
 def run() -> dict:
@@ -129,11 +150,11 @@ def run() -> dict:
     privacy = os.environ.get("YTA_PRIVACY", cfg.get("publish", {}).get("initial_privacy", "private"))
     use_cli = os.environ.get("YTA_USE_CLI", "1") not in ("0", "false", "False", "")
     shorts = os.environ.get("YTA_SHORTS", "1") not in ("0", "false", "False", "")
+    # Shorts cut per long video (each its own videos.insert ~1600 units). With 2
+    # languages, 2/long keeps the day at the ~6-upload quota cap (2 long + 4 short).
+    shorts_per_long = int(os.environ.get("YTA_SHORTS_PER_LONG", "2")) if shorts else 0
 
-    # Each long video can spawn one Short, and a Short is its own videos.insert
-    # (~1600 units) — so it shares the same daily quota as the long videos.
-    per_long = (2 if shorts else 1)
-    total = per_lang * len(langs) * per_long
+    total = per_lang * len(langs) * (1 + shorts_per_long)
     if total > QUOTA_UPLOADS_PER_DAY and privacy != "private":
         # private uploads to publishAt later still cost the same insert quota,
         # so warn regardless — but only block-warn loudly for public bursts.
@@ -162,10 +183,11 @@ def run() -> dict:
                 res["language"] = lang
                 res["kind"] = "long"
                 results.append(res)
-                # Spin a Short out of the freshly-rendered long master.
-                if shorts:
-                    print(f"=== Cutting Short for {label} ===")
-                    results.append(make_and_upload_short(res, lang, privacy, yt))
+                # Spin N Shorts out of the freshly-rendered long master.
+                if shorts_per_long > 0:
+                    print(f"=== Cutting {shorts_per_long} Short(s) for {label} ===")
+                    results.extend(make_and_upload_shorts(
+                        res, lang, privacy, yt, n=shorts_per_long))
             except Exception as e:  # one failure shouldn't abort the whole run
                 print(f"  {label} FAILED: {e}")
                 results.append({"language": lang, "error": str(e)[:500]})

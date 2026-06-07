@@ -21,6 +21,11 @@ set +a
 export YTA_LANGS="hi,te"
 export YTA_PER_LANG="1"
 export YTA_SHORTS="1"
+# Shorts cut per long video, from distinct windows (hook/middle/climax) with a
+# punchy top hook. 2/long keeps the day at the ~6/day quota (2 long + 4 short).
+# Shorts are the discovery engine for a new channel — bump to 3 after a quota
+# increase, or set YTA_LANGS=hi for a single-language 1 long + 3 short day.
+export YTA_SHORTS_PER_LONG="2"
 export YTA_PRIVACY="public"
 export YTA_USE_CLI="1"
 

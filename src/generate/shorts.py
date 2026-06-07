@@ -50,13 +50,16 @@ def _window(total: float, start_s: float | None, length_s: float) -> tuple[float
     return start_s, length_s
 
 
-def _vertical_ass(ass_text: str, start_s: float, length_s: float) -> str:
+def _vertical_ass(ass_text: str, start_s: float, length_s: float,
+                  hook_text: str = "") -> str:
     """Re-target the long video's ASS to a 1080x1920 frame and the cut window.
 
     - swaps PlayRes to portrait, enlarges the caption + lifts it into the lower
       third, and narrows margins so lines wrap inside 1080px (no edge clipping)
     - keeps only Caption events overlapping [start, start+len], shifted to 0
     - drops the long video's intro/outro Title cards
+    - if `hook_text` is set, burns a big punchy hook at the TOP for the first
+      ~3s to stop the scroll (the single biggest lever on Shorts retention)
     """
     out: list[str] = []
     for ln in ass_text.split("\n"):
@@ -89,16 +92,39 @@ def _vertical_ass(ass_text: str, start_s: float, length_s: float) -> str:
             out.append(f"{m.group(1)}{_ts_fmt(ns)},{_ts_fmt(ne)},{m.group(4)},{m.group(5)}")
             continue
         out.append(ln)
+    if hook_text:
+        # Top-centered (\an8), bold, yellow, heavy outline, gentle pop-in.
+        hook = hook_text.replace("\n", " ").replace(",", " ").strip()
+        fx = r"{\an8\fs104\b1\c&H0000FFFF&\bord5\shad2\fad(150,250)\t(0,300,\fscx112\fscy112)}"
+        out.append(f"Dialogue: 0,0:00:00.00,0:00:03.00,Caption,,0,0,0,,{fx}{hook}")
     return "\n".join(out)
+
+
+def short_windows(total: float, n: int, length_s: float = 50.0) -> list[float]:
+    """Pick `n` non-overlapping start offsets spread across the video — the
+    opening hook, the middle build, and the climax — so each Short is a
+    different, self-contained moment rather than the same intro clip."""
+    n = max(1, n)
+    usable = max(total - length_s, 0.0)
+    if usable <= 0:
+        return [0.0]
+    if n == 1:
+        return [min(8.0, usable)]
+    # Spread starts from ~5% to ~85% of the usable span.
+    lo, hi = 0.05 * usable, 0.85 * usable
+    step = (hi - lo) / (n - 1)
+    return [round(lo + i * step, 2) for i in range(n)]
 
 
 def make_short(final: Path, out_dir: Path, *, start_s: float | None = None,
                length_s: float = 50.0, uncaptioned: Path | None = None,
-               ass_text: str | None = None) -> Path:
+               ass_text: str | None = None, hook_text: str = "",
+               name: str = "short") -> Path:
     """Cut a vertical Short. Prefers un-captioned source + fresh vertical
-    captions; falls back to cropping the captioned `final`."""
+    captions (+ a top hook); falls back to cropping the captioned `final`.
+    `name` lets the caller write multiple distinct Shorts in one dir."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / "short.mp4"
+    out = out_dir / f"{name}.mp4"
     ff = _libass_ffmpeg()
 
     src = uncaptioned if (uncaptioned and Path(uncaptioned).exists()) else final
@@ -107,14 +133,15 @@ def make_short(final: Path, out_dir: Path, *, start_s: float | None = None,
 
     if src is uncaptioned and ass_text:
         # 1) crop the un-captioned window to 9:16, 2) burn a vertical caption.
-        raw = out_dir / "short_raw.mp4"
+        raw = out_dir / f"{name}_raw.mp4"
         subprocess.run(
             [ff, "-y", "-loglevel", "error", "-ss", f"{start_s:.2f}",
              "-t", f"{length_s:.2f}", "-i", str(src), "-vf", vf,
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
              "-c:a", "aac", "-b:a", "160k", str(raw)], check=True)
-        ass_path = out_dir / "short.ass"
-        ass_path.write_text(_vertical_ass(ass_text, start_s, length_s), encoding="utf-8")
+        ass_path = out_dir / f"{name}.ass"
+        ass_path.write_text(_vertical_ass(ass_text, start_s, length_s, hook_text),
+                            encoding="utf-8")
         esc = lambda p: str(p).replace("\\", "\\\\").replace(":", r"\:")
         cap = f"ass=filename='{esc(ass_path)}':fontsdir='{esc(FONTS_DIR)}'"
         subprocess.run(
