@@ -102,7 +102,10 @@ class KliprClient:
                     await asyncio.sleep(2 ** attempt)
                     continue
                 raise KliprError(f"klipr image network error after {attempt+1} tries: {e}")
-            if r.status_code == 502 and "rate_limited" in r.text and attempt < 5:
+            # Retry on ANY transient server error (rate_limited, server_error,
+            # 500/502/503) — not just rate-limits. klipr's image service has
+            # occasional server blips that used to drop a whole video.
+            if r.status_code in (429, 500, 502, 503) and attempt < 5:
                 await asyncio.sleep(2 ** attempt)
                 continue
             self._raise_for(r)
