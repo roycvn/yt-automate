@@ -129,6 +129,10 @@ class KliprClient:
                     await asyncio.sleep(2 ** attempt)
                     continue
                 raise KliprError(f"klipr tts network error after {attempt+1} tries: {e}")
+            # Retry transient server errors (server_error/rate_limited, 5xx) too.
+            if r.status_code in (429, 500, 502, 503) and attempt < 3:
+                await asyncio.sleep(2 ** attempt)
+                continue
             self._raise_for(r)
             return base64.b64decode(r.json()["bytes_base64"])
         if last_err:
