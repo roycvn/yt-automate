@@ -34,5 +34,21 @@ TS="$(date +%Y%m%d-%H%M%S)"
 LOG="$REPO/logs/cron-publish-$TS.log"
 
 echo "=== cron_publish start $TS ===" >>"$LOG"
+
+# Pre-flight: verify the upload token before the expensive render. Google expires
+# testing-app refresh tokens every 7 days, so alert loudly instead of rendering
+# videos that can't upload. Fix: publish the OAuth app + re-mint the token.
+ALERT="$REPO/logs/TOKEN_ALERT.txt"
+if ! PYTHONPATH="$REPO" "$REPO/.venv/bin/python" scripts/check_token.py >>"$LOG" 2>&1; then
+    msg="[$TS] YouTube token INVALID — uploads will fail. Publish the OAuth app + re-mint YOUTUBE_REFRESH_TOKEN_MANAGE (see docs/AUTO_UPLOAD.md)."
+    echo "$msg" | tee "$ALERT" >>"$LOG"
+    # Best-effort desktop notification (may be silent under launchd).
+    osascript -e 'display notification "YouTube token expired — uploads down. Re-mint the token." with title "TheStoryBoardz cron"' 2>/dev/null || true
+    echo "=== cron_publish ABORTED (bad token) $(date +%Y%m%d-%H%M%S) ===" >>"$LOG"
+    exit 1
+fi
+# Token healthy — clear any stale alert.
+rm -f "$ALERT" 2>/dev/null || true
+
 "$REPO/.venv/bin/python" -m src.publish_run >>"$LOG" 2>&1
 echo "=== cron_publish done $(date +%Y%m%d-%H%M%S) (exit $?) ===" >>"$LOG"

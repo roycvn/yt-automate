@@ -1,0 +1,299 @@
+{
+  "title": "ఆ గడియారం ఆగితే... చావు ఖాయం",
+  "title_translit": "Aa Gadiyaram Aagite... Chaavu Khayam",
+  "description": "సొంత ఊరికి తిరిగొచ్చిన అంజలికి అమ్మమ్మ ఇంట్లో ఆగిపోయిన పాత గడియారం కనిపిస్తుంది. ఆ గడియారం ఆగిన ప్రతిసారీ ఇంట్లో ఒక చావు జరిగేది. తెలుగు హారర్ కథ — దెయ్యం, శాపం, చివరి మలుపుతో గగుర్పాటు కలిగించే భయానక కథ.",
+  "tags": [
+    "telugu horror story",
+    "telugu ghost story",
+    "deyyam kathalu",
+    "telugu animated horror",
+    "horror stories in telugu",
+    "telugu bhayanaka kathalu",
+    "haunted clock",
+    "telugu scary story",
+    "supernatural telugu",
+    "thestoryboardz",
+    "telugu moral horror",
+    "village ghost story telugu",
+    "midnight horror telugu",
+    "telugu thriller story",
+    "shaapam kathalu"
+  ],
+  "thumbnail": {
+    "subject": "A tall dark teakwood pendulum wall clock with a cracked ivory face, hands frozen at 3:33, a pale ghostly woman's hand with long nails emerging from the swinging pendulum; in the foreground a terrified young woman in a maroon sari recoils, eyes wide with horror",
+    "hook": "చావు గడియారం",
+    "mood": "dark teal and sickly green, single shaft of cold moonlight, dramatic high-contrast shadows"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "narration": "In the old village of Eedupuram, the elders kept one rule that no child ever forgot. Never let a clock stop inside your home, they said, for a stopped clock leaves a door open, and something patient is always waiting on the other side. For sixty long years, old Subhadra obeyed that rule without a single failure, winding the great teakwood clock in her hall at the first light of every dawn. Then, on a cold March night, at exactly thirty-three minutes past three, the clock stopped on its own. In the very same minute, in the very same breath, Subhadra died in her bed.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a tall dark teakwood pendulum wall clock with a cracked ivory face and Roman numerals frozen at 3:33, an old village hall with lime-washed walls and wooden beams, a frail old woman lying still in a cot in the background, cold blue light"
+    },
+    {
+      "id": 2,
+      "narration": "Two days later, her granddaughter Anjali stepped off the last evening bus, dust clinging to her maroon cotton kurta. She had not visited this village since she was a child, and the city had made the place feel like a half-forgotten dream. Now the dream had soured into duty — the funeral was already over, and she had come only to clear the house and arrange its sale. The lanes were narrow and silent, the houses watching her with shuttered eyes. An old neighbour pointed the way without quite meeting her gaze. By the time she reached the gate, the sun had bled away behind the hills.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman in her late twenties with a dark braided hair and a maroon cotton kurta carrying a bag, standing at a rusted iron gate of an old village house at dusk, narrow empty lane, shuttered houses, long shadows"
+    },
+    {
+      "id": 3,
+      "narration": "The front door groaned open into a hall thick with the smell of old camphor and dust. Anjali found the switch, and a weak bulb sputtered awake. Everything was exactly as her grandmother had left it — the brass vessels, the faded calendar, the wooden cot. And there, dominating the far wall, stood the clock: tall as a man, dark teakwood, its ivory face cracked like dry earth. Its brass pendulum hung dead still. She stepped closer and her stomach tightened. The hands had stopped at thirty-three minutes past three. The exact minute, the relatives had whispered, that her grandmother had died.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, interior of an old village hall, a young woman in maroon kurta staring up at a tall dark teakwood pendulum clock with a cracked ivory face and Roman numerals frozen at 3:33, dim flickering bulb, brass vessels and dusty furniture, eerie stillness"
+    },
+    {
+      "id": 4,
+      "narration": "Anjali told herself it meant nothing — a coincidence, an old machine simply running down at last. She set her bag on the cot where Subhadra had slept and breathed in the silence. It was the silence that unsettled her. A house this old should creak and tick and breathe, but this one held its breath as if listening to her. She brushed her fingers along the dusty clock case and felt, beneath the wood, a faint warmth that had no business being there. She pulled her hand back. Somewhere deep inside the mechanism, very softly, something seemed to shift.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, close-up of a young woman's hand touching the dusty teakwood case of a tall pendulum clock, faint unnatural warmth glow under the wood, her face uneasy in the dim light, deep shadows pooling in the corners of the room"
+    },
+    {
+      "id": 5,
+      "narration": "A knock at the door made her jump. It was Ramana, the elderly neighbour who had cared for the house in her grandmother's last years. His face was kind but his eyes carried a weight she could not name. He brought her a small tiffin of rice and told her how Subhadra had refused, until her final week, to leave this house for anything in the world. \"She had her duties,\" he said carefully. Then his gaze drifted past Anjali to the clock, and his voice dropped. \"You should not be alone here, child. Not in this house. Not with that.\"",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, an elderly village man with white stubble and a worn shawl standing at a doorway holding a steel tiffin, looking past a young woman toward a tall dark pendulum clock, his expression grave and fearful, warm doorway light against cold interior shadows"
+    },
+    {
+      "id": 6,
+      "narration": "Anjali laughed gently and asked what he meant. Ramana hesitated, then explained that her grandmother had wound that clock every single morning for as long as anyone could remember — through fever, through monsoon floods, through the death of her own husband. She had never once let it stop. \"She used to say,\" he murmured, \"that as long as it ticks, the house sleeps quietly.\" He would not say more. He pressed her hand, told her to lock every door, and left her with a warning that sounded almost like a prayer. The latch fell shut, and the silence rushed back in.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, an elderly man clasping a young woman's hand at a doorway with a worried expression, behind them the tall teakwood clock looms in the dark hall, a single dim bulb overhead, oppressive shadows, sense of warning"
+    },
+    {
+      "id": 7,
+      "narration": "Night settled over the village like a held breath. Anjali ate alone, the only sound the scrape of her spoon. The dead clock on the wall pressed against her nerves; its stillness felt less like rest and more like waiting. She tried to read, but her eyes kept drifting to those frozen hands at three thirty-three. Around her the house was too quiet, the kind of quiet that hums in your ears and makes you certain you are not alone. Twice she turned sharply, sure she had heard breathing behind her. Twice there was nothing but the dark and the silent clock.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman in maroon sitting alone on a wooden cot eating from a steel plate, glancing nervously over her shoulder, the tall stopped pendulum clock on the wall behind her, moonlight through a barred window, thick darkness around the edges"
+    },
+    {
+      "id": 8,
+      "narration": "She could not bear it any longer. The dead silence felt heavier than any noise, and she thought, foolishly, that the gentle ticking of a clock might soothe her to sleep. She found the small brass key resting in a niche beside the case, fitted it into the worn keyhole, and turned. The mechanism resisted at first, stiff and reluctant, then gave a soft metallic sigh. She nudged the heavy pendulum. It swung — once, twice — and caught its rhythm. Tick. Tick. Tick. The hands shivered and began to crawl forward. Anjali smiled with relief, not knowing she had just made the gravest mistake of her life.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, close-up of a young woman's hand turning a small brass key in the keyhole of the tall teakwood clock, the brass pendulum beginning to swing, faint glow, her relieved face dimly lit, deep shadows behind her"
+    },
+    {
+      "id": 9,
+      "narration": "For an hour the ticking comforted her, steady as a heartbeat, and she drifted toward sleep. But somewhere in the dark the rhythm changed. It slowed, then doubled, then fell out of time with itself, as though two clocks ticked where there should be one. Anjali sat up. Beneath the ticking she heard another sound — soft, dragging footsteps crossing the hall, pausing, then crossing back. She held perfectly still. The footsteps stopped right outside her room. The ticking grew louder, filling her skull, and then a voice, thin and old and not her grandmother's, whispered a single word she could not understand.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman bolt upright on a cot in terror, listening, a faint dragging shadow stretching under the closed wooden door of her room, the pendulum clock visible through a doorway gap, sickly green moonlight, extreme tension"
+    },
+    {
+      "id": 10,
+      "narration": "When dawn finally came, Anjali had not slept. In the grey morning light the house seemed harmless again, and she felt almost ashamed of her fear. Searching the old wooden chest for documents to sell the house, her fingers closed on something else — a thick diary bound in cracked leather, its pages swollen with damp. It was her grandmother's hand, the ink faded but firm. The first entries were ordinary: harvests, festivals, recipes. But the further she read, the colder she grew. Page after page returned to the same subject, written again and again like a wound that would not close: the clock.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman kneeling before an open wooden chest in pale morning light, holding a thick cracked leather diary with yellowed pages, dust motes in the air, the tall clock looming in the background of the dim hall"
+    },
+    {
+      "id": 11,
+      "narration": "\"Wind it at dawn,\" the diary commanded in one entry, underlined three times. \"Never let it stop. If it stops, count the days, for someone will be taken.\" Anjali turned the brittle pages with trembling fingers. Her grandmother had recorded a terrible pattern across decades. Each time the clock had stopped — once in a storm, once when she lay sick — a death had followed in the family within days. A cousin drowned. An uncle's heart had failed. A child had not woken. Every death, her grandmother wrote, had come at thirty-three minutes past three. The same minute the clock always chose to die.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, extreme close-up of yellowed diary pages with faded Telugu-style handwriting and the underlined words and a small sketch of the pendulum clock, a young woman's frightened eyes reflected over the page, cold dim light"
+    },
+    {
+      "id": 12,
+      "narration": "Anjali slammed the diary shut, her heart pounding. This was grief, she told herself — the ramblings of a lonely old woman who had built a superstition around a broken antique. She needed a sane voice, so she stepped into the yard and called Karthik, the man she was to marry. His warm laugh crackled down the line and steadied her at once. \"It's an old clock and an old story,\" he said. \"Sell the house, come home.\" She laughed with him, the dread loosening its grip. But as she hung up, she glanced through the window and saw the pendulum had stopped swinging again.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman standing in a sunlit dusty courtyard holding a mobile phone to her ear, a brief look of relief, but through a window behind her the tall pendulum clock is visible with its pendulum hanging dead still, contrast of warm yard and dark interior"
+    },
+    {
+      "id": 13,
+      "narration": "She went back inside and stood before the clock, daring it to be ordinary. On the wall around it hung the family's framed photographs, generations of faces in stiff poses. Idly, she studied them — and then her blood turned to ice. In the photo taken at her grandfather's funeral, the clock stood in the background, its hands at three thirty-three. In the photo from her uncle's last rites, the same. In every single image marking a death in this family, across seventy years, that clock appeared, and in every one its hands were frozen at the same impossible minute. It had witnessed them all.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a wall of old framed black-and-white family funeral photographs, in each photo the same tall pendulum clock visible in the background frozen at 3:33, a young woman's horrified face leaning in to inspect them, dim cold light"
+    },
+    {
+      "id": 14,
+      "narration": "That second night she did not light a single extra lamp; she sat across from the clock and watched it, refusing to be made a fool of by fear. For a long while nothing happened. Then, with no hand near it, no breeze in the sealed room, the pendulum twitched. It began to swing — slowly, then faster, the ticking rising until it thundered. Anjali shot to her feet. The hands spun backward, fighting the gears, screeching like something in pain, and then froze. Three. Thirty. Three. The room plunged into total silence, and the temperature dropped so sharply she could see her own breath.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, the tall pendulum clock with its pendulum swinging violently on its own, the hands spinning backward in a blur, a young woman standing in shock with visible breath fogging in cold air, frost forming at the edges, intense supernatural glow"
+    },
+    {
+      "id": 15,
+      "narration": "In the cracked glass of the clock face, something moved. Anjali's own reflection stared back at her — and behind it, standing where the empty hall should be, was the shape of a woman. She was thin and bent, draped in a tattered old sari, her head bowed. Where her eyes should have been there were only two hollow shadows, and her grey fingers moved ceaselessly, counting, counting, as if tallying an endless debt. Anjali spun around. The hall behind her was empty. When she turned back to the glass, the reflection was gone too — but the counting whisper hung in the freezing air.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, reflection in the cracked glass face of the pendulum clock showing a thin bent woman in a tattered sari with hollow eye sockets and grey fingers counting, a young woman recoiling in front of the clock, sickly green and teal light, deep dread"
+    },
+    {
+      "id": 16,
+      "narration": "Anjali fled the house and did not stop running until she reached Ramana's door. He took one look at her white face and let her in without a word, as though he had been expecting this for years. Over a cup of bitter coffee that did nothing to warm her, she told him everything — the diary, the photographs, the swinging pendulum, the woman in the glass who counted with her fingers. Ramana listened, his jaw tight, his eyes growing wet. When she finished, he set down his cup and looked at her for a long time. \"So,\" he said quietly, \"it has chosen you now.\"",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, an elderly man and a frightened young woman sitting across a low wooden table in a simple village kitchen, a single oil lamp between them, the old man's face grave and sorrowful, warm lamplight against surrounding darkness"
+    },
+    {
+      "id": 17,
+      "narration": "Ramana told her the story the way it had been told to him, in a low voice, glancing now and then at his own window. Generations ago, an ancestor of theirs named Veeraiah had been the finest clockmaker in the district. He built that great teakwood clock with his own hands, and the wealthy travelled far to buy his work. But Veeraiah was a hard, suspicious man, ruled by greed and pride. \"The clock was his masterpiece,\" Ramana said. \"But what he built it over — that is the true horror. He did not just build a clock, child. He built a cage.\"",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a sepia-toned flashback vignette of a stern bearded man in old-fashioned clothes working at a clockmaker's bench surrounded by gears and a half-built tall pendulum clock, candlelight, looming shadows, an ominous atmosphere"
+    },
+    {
+      "id": 18,
+      "narration": "In Veeraiah's household there had served a young orphan girl named Mangamma, gentle and quiet, who cooked and cleaned for a few coins and a corner to sleep in. One day a gold ornament went missing from the house. Veeraiah, certain of his own importance and blind with rage, accused the girl without a shred of proof. She wept and swore her innocence on everything she held holy, but he would not hear it. To protect his name and his pride, Ramana said, Veeraiah did something so monstrous the family had buried the truth for a hundred years and prayed it would stay buried.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, sepia flashback of a young servant girl in a plain old sari kneeling and weeping before a furious bearded clockmaker who points an accusing finger, other servants watching fearfully in the background, candle-lit old house, harsh shadows"
+    },
+    {
+      "id": 19,
+      "narration": "That night, Veeraiah and two trusted men dragged Mangamma to the rear wall of his workshop, the wall where he intended to mount his finished clock. They had broken open the brickwork during the day. Now they forced the girl into the cavity, still pleading, and sealed her in alive, brick by brick, while her muffled cries grew weaker. By morning the wall was smooth and dry. Over it, that very week, Veeraiah hung his masterpiece — the great teakwood clock. He told the village she had run away with the gold. And he set the clock ticking above her tomb.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a horrifying dim flashback of men sealing a brick wall with mortar, a faint terrified face and hands visible in the shrinking gap, the bearded clockmaker watching coldly with a lantern, the tall clock leaning ready nearby, extreme dread, dark red shadows"
+    },
+    {
+      "id": 20,
+      "narration": "But Mangamma did not run away, and she did not rest. Her rage and her innocence soaked into the wall and into the clock above her, and her trapped spirit became bound to its gears. \"They say,\" Ramana whispered, \"that the ticking you hear is her heart, still beating behind the bricks, forced to count out the seconds of an injustice that was never answered.\" As long as the clock ticks, she is bound — caged exactly as her body was caged. The swinging pendulum, the steady ticking, those are the bars of her prison. That is why Veeraiah's descendants must wind it. Forever.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a ghostly translucent image of a bound spirit woman superimposed inside the gears and pendulum of the tall clock, glowing faint teal, her hollow eyes and counting fingers visible, a wall of bricks behind, eerie supernatural energy"
+    },
+    {
+      "id": 21,
+      "narration": "Anjali's mouth was dry. \"And if it stops?\" she asked. Ramana closed his eyes. \"When the ticking stops, the cage opens a crack. She reaches out — and she takes a life to feed her hunger, choosing the one who will keep her caged next. The clock cannot tick again until it has marked its keeper.\" That was why each death in the family struck at three thirty-three. Subhadra had wound it faithfully for sixty years to keep the spirit chained and the family safe. \"And the night she finally let it stop and died,\" he said, \"the cage opened — and waited for the next of her blood.\"",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, the tall pendulum clock with its hands at 3:33 glowing ominously, a faint ghostly hand reaching out from the cracked glass face toward the viewer, an old man and young woman small in the foreground listening in terror, cold blue and green light"
+    },
+    {
+      "id": 22,
+      "narration": "The truth landed on Anjali like the bricks of that wall. \"I wound it,\" she breathed. \"The first night. I turned the key and made it tick again.\" Ramana's face went grey. By winding the clock, he told her, she had taken up her grandmother's burden — she had become the new keeper, bound to it now exactly as Subhadra had been bound. The spirit had let her do it gladly, because a keeper who knows nothing is a keeper who will one day grow careless and set her free. \"You sealed yourself into this, child,\" he said, \"the moment you turned that key.\"",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman's face frozen in dawning horror, her hand raised as if remembering turning a key, a faint ghostly outline of the clock superimposed behind her like a chain binding her, an old man looking on grimly, cold light, heavy dread"
+    },
+    {
+      "id": 23,
+      "narration": "Anjali refused to accept it. She would simply leave, sell the cursed house, and never touch the clock again. But that evening, as she gathered her things to spend the night at Ramana's, she found the old man's dog lying stiff and cold beneath the clock, its eyes open and empty. It had been healthy that morning. There was no wound, no sickness — only a thin film of frost on its fur, though the night was warm. Above it, the clock's hands rested at thirty-three minutes past three. The spirit was no longer content with whispers. It was showing her what it could do.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a still dog lying dead on the floor beneath the tall pendulum clock, thin frost on its fur, the clock hands at 3:33, a young woman recoiling with hand over her mouth in horror, cold pale light, deep shadows"
+    },
+    {
+      "id": 24,
+      "narration": "After that the house turned against her. Doors she had bolted swung open in the night. Cold spots drifted through the rooms like wandering currents, and the air would suddenly thicken with the smell of damp brick and old mortar. Worst of all was the ticking. Wherever she went, it followed — and she realised with dawning horror that it had matched itself to the rhythm of her own heart. When she was calm, it was slow. When fear quickened her pulse, the ticking sped up to keep pace, as though the spirit were counting down her remaining beats.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman frozen in a doorway as doors swing open by themselves down a dark hall, visible cold mist drifting, the tall clock at the end of the corridor glowing faintly, frost on the walls, intense supernatural unease"
+    },
+    {
+      "id": 25,
+      "narration": "Terrified, Anjali decided she would not survive another night and resolved to leave at first light, clock and curse and house be damned. She packed her bag, called Karthik to say she was coming home, and lay awake counting the minutes until dawn. But when morning came and she stepped out to the road, the bus did not come. She walked toward the highway instead, and somehow the familiar lane twisted back on itself, returning her again and again to the same iron gate. Hours later, exhausted and weeping, she stood once more before the house she could not leave.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman with a travel bag standing exhausted and defeated before the same rusted iron gate of the old house, an empty winding dirt road behind her vanishing into mist, grey overcast light, sense of inescapable trap"
+    },
+    {
+      "id": 26,
+      "narration": "The spirit would not let its keeper go. That truth settled over Anjali like a shroud as she dropped onto the cot, too tired to be afraid anymore. She understood now that she was a prisoner as surely as Mangamma was, sealed into a duty she had never chosen. In her despair she opened the diary again, desperate for anything her grandmother might have learned across sixty years. The later pages were different — frantic, the handwriting shaking. Subhadra had not merely accepted the curse. In her final years, Anjali realised, the old woman had been searching, desperately, for a way to break it.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman slumped on a wooden cot reading the cracked leather diary by the light of a single oil lamp, frantic shaky handwriting visible on the pages, the dark clock looming silently on the wall, exhausted sorrowful mood"
+    },
+    {
+      "id": 27,
+      "narration": "That night the haunting reached a new pitch. The counting whisper was no longer faint; it circled the room, close to her ear, a dry voice ticking off numbers in a language older than the village. Anjali pulled the blanket to her chin and squeezed her eyes shut, but the cold pressed down on her chest until she could barely breathe. Then the whispering stopped. In the sudden silence she felt the unmistakable weight of someone sitting on the edge of the cot beside her. The mattress sank. A breath, cold as a well, brushed the back of her neck.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman lying rigid under a thin blanket on a cot, eyes shut tight, an invisible weight visibly depressing the mattress edge beside her, faint cold breath mist near her neck, moonlight through barred window, suffocating dread"
+    },
+    {
+      "id": 28,
+      "narration": "She opened her eyes. The woman in the tattered sari sat beside her, close enough to touch, her bowed head turning slowly toward Anjali. Where the face should have been there was only that ruin of hollow shadow, and the grey fingers never stopped their counting — flicking, flicking, tallying a debt that could never be paid. The spirit lifted one hand and pointed, not at Anjali, but at the wall behind the clock. The ticking swelled into a roar, the chime began to strike, and the hands lurched toward three thirty-three. Anjali screamed and threw herself off the cot.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a hollow-eyed ghost woman in a tattered sari sitting on the edge of a cot pointing a grey finger toward the wall behind the tall clock, a young woman tumbling off the cot in terror, the clock glowing, intense sickly green light, peak horror"
+    },
+    {
+      "id": 29,
+      "narration": "She scrambled to the corner and crouched there, shaking, watching the hands shudder ever closer to that fatal minute. But at the final second, before they could touch three thirty-three, they stalled — quivering, straining, unable to complete the stroke. The spirit's pointing hand still aimed at the wall, insistent. Slowly Anjali understood: it was not only trying to frighten her. It was trying to show her something. The pointing finger, the diary's frantic last pages, her grandmother's desperate search — they all aimed at the same place. The wall behind the clock. The wall where, a hundred years ago, a girl had been sealed alive.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman crouched terrified in a corner staring as the ghost woman's grey arm points unwaveringly at the lime-washed wall behind the tall pendulum clock, the clock hands trembling just short of 3:33, eerie suspended tension, cold light"
+    },
+    {
+      "id": 30,
+      "narration": "When the first grey light of dawn finally broke the spell, Anjali sat trembling on the floor and forced herself to finish the diary. In its last entries, her grandmother had pieced the truth together. The spirit's nightly torment, Subhadra had written, was not pure cruelty — it was a plea. Mangamma did not truly hunger for the blood of strangers. She hungered for what was stolen from her in that workshop: her name cleared, her innocence spoken aloud, the crime against her finally acknowledged by the blood that had wronged her. \"She does not want a keeper,\" the last legible line read. \"She wants justice.\"",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman sitting on the floor in pale dawn light reading the final diary pages, a single shaft of cold morning light from the window, the dark clock quiet on the wall, the mood shifting from terror toward sorrowful understanding"
+    },
+    {
+      "id": 31,
+      "narration": "Anjali read on, her hands steadier now. Subhadra had discovered, too late in her own life, that the chain could be broken — but not by winding the clock forever, and not by fleeing it. Each keeper who wound the clock to stay safe only deepened the prison and passed the chain to the next of their blood. To truly end it, a descendant of Veeraiah had to do the one thing every keeper had been too afraid to do for a hundred years: let the clock fall silent on purpose, and face what came out. Subhadra had been gathering the courage to do exactly that.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman holding the diary with a determined yet frightened expression in soft morning light, ghostly faint sepia image of her grandmother overlaid behind her as if guiding her, the tall clock silent on the wall, contemplative dread"
+    },
+    {
+      "id": 32,
+      "narration": "Now Anjali understood her grandmother's final act. Subhadra, old and tired and ready, had stopped winding the clock on purpose — not out of carelessness, but as a sacrifice. She had let it stop, intending to take the spirit's blow herself and die so that the curse might end with her, sparing the granddaughter she loved. But she had miscalculated one terrible thing. She had not known Anjali would come to the empty house and, in her innocence, wind the clock back to life. The sacrifice had been wasted. The chain Subhadra died to break had simply snapped onto Anjali's wrist instead.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a tender tragic flashback of a frail old grandmother choosing not to wind the clock, sitting calmly in her cot at peace, the pendulum hanging still, overlaid with the present young woman's grief-stricken face, warm and cold light blending, emotional"
+    },
+    {
+      "id": 33,
+      "narration": "The realisation hardened something inside Anjali. Her grandmother had been willing to die to free her; she would not let that gift rot into nothing. But the spirit, sensing its keeper's resolve, grew bolder still. The hauntings spilled into daylight now. Shadows moved against the sun. The ticking gnawed at her even in the bright yard. Brick dust sifted down from the ceiling for no reason, gathering in little drifts at the foot of the clock. Once she found wet handprints climbing the lime-washed wall, small and grey, reaching upward as if trying to claw free of the mortar that had buried them.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, daylight scene turned eerie, small grey wet handprints climbing up a lime-washed wall toward the tall clock, fine brick dust drifting down and pooling on the floor, a young woman watching with grim resolve, unnatural dimness despite daytime"
+    },
+    {
+      "id": 34,
+      "narration": "Anjali ran to fetch Ramana, the only person who knew the whole truth, but she found him collapsed at his threshold, clutching his chest. He had come at dawn to warn her against one thing — never to break the wall, he gasped, for if she freed the spirit's bones without first answering its grievance, Mangamma's rage would fall upon all of Veeraiah's blood, and Anjali was the last of that line. \"The name,\" he wheezed, gripping her arm. \"You must give her the name and the truth first… only then…\" His eyes rolled back. The villagers carried him away, leaving Anjali alone with the choice.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, an elderly man collapsed at a doorway clutching his chest, gripping the arm of a kneeling distraught young woman, villagers gathering in the dim background, grey overcast light, urgency and fear"
+    },
+    {
+      "id": 35,
+      "narration": "Alone now, with Ramana's warning ringing in her ears, Anjali made her decision. She would not run, and she would not wind the clock to save herself. She would do what her grandmother had meant to do and finish it. First she needed proof — she needed to see the truth with her own eyes. Steeling herself, she gripped the heavy clock case and dragged it, screeching, away from the wall. Behind it the lime-wash was newer than the rest, a patch the size of a doorway. She pressed her palm to it. The bricks were ice cold, and from within came a faint, slow heartbeat.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman straining to drag the heavy tall teakwood clock away from the wall, revealing a newer patch of lime-washed brickwork behind it, her hand pressed to the cold bricks, faint pulsing glow from within, tense discovery, dim light"
+    },
+    {
+      "id": 36,
+      "narration": "She found a rusted iron rod in the yard and, with the spirit's whispers swelling around her like a rising tide, she began to chip at the mortar. The ticking from the clock raced faster and faster, frantic now, as the air turned arctic and the lamp flames bent flat. Brick by brick the old wall gave way. And then her rod broke through into a hollow space, and she fell back with a cry. In the cavity, curled where she had been forced a hundred years ago, lay the small skeleton of a girl, a tarnished gold ornament still clutched in her finger bones.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a broken-open brick cavity in a wall revealing the small curled skeleton of a girl clutching a tarnished gold ornament, a young woman recoiling with an iron rod, the displaced tall clock beside her, cold ghostly light spilling from the cavity, chilling"
+    },
+    {
+      "id": 37,
+      "narration": "The gold ornament told the final, sickening truth. Mangamma had never stolen anything. The missing piece had slipped behind the bricks during some long-forgotten repair, and the girl, sealed into the very wall, had found it in her last desperate moments and clutched it tight — proof of an innocence no one would ever hear. For a hundred years she had held that proof in the dark, counting and counting, while the family above her prospered on the lie. Anjali knelt before the small bones, tears spilling down her face, and the terrible anger she had felt toward the spirit dissolved entirely into grief.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman kneeling weeping before the small skeleton in the wall cavity, gently illuminated by a soft cold light on the tarnished gold ornament in the bony fingers, sorrowful and tender despite the horror, deep shadows around"
+    },
+    {
+      "id": 38,
+      "narration": "Behind her, the clock fell utterly silent. The whispering stopped. The cold deepened until the very walls groaned with frost, and Anjali knew, without turning, that the spirit had come fully into the room. She felt it gather at her back, vast and ancient and brimming with a century of fury, the rage of a child murdered and slandered and forgotten. The hands of the clock began their final climb toward three thirty-three. This was the moment Ramana had feared — the cage was open, and the thing inside could now choose to destroy the last of the blood that had wronged it.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a towering dark spectral presence of the ghost woman rising behind a kneeling young woman, swirling cold mist and frost on the walls, the tall clock hands climbing toward 3:33, overwhelming supernatural menace, sickly teal and grey light"
+    },
+    {
+      "id": 39,
+      "narration": "Anjali did not run. She did not reach for the brass key to wind the clock and save her own life, though every nerve in her body screamed to. Instead she turned and faced the towering shadow, and she did the one thing no one had done in a hundred years. \"Mangamma,\" she said, her voice cracking but clear. \"Your name is Mangamma. You never stole anything. They lied. My ancestor murdered you to hide his own shame, and my family let the lie stand for a hundred years.\" The shadow shuddered as if struck, and the room held its breath.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman standing and facing a towering hollow-eyed ghost woman directly, speaking with tears and courage, her hands open and unarmed, the spirit recoiling as if struck by the words, charged emotional confrontation, cold dramatic light"
+    },
+    {
+      "id": 40,
+      "narration": "\"I know what was done to you,\" Anjali went on, stepping toward the bones rather than away. \"And I am sorry. On behalf of every one of his blood who profited from your silence, I am sorry. You were innocent, and you were a child, and you deserved a name and a grave and someone to mourn you.\" The hollow eyes seemed to fix on her, and the counting fingers — for the first time in a hundred years — went still. The killing cold in the room wavered. The clock's hands, straining toward three thirty-three, slowed and trembled, no longer sure of their purpose.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman stepping toward the ghost woman with open arms and a tearful sorrowful face, the spirit's grey counting hands finally stilled, her hollow eyes softening, the clock hands frozen mid-strike, a fragile moment of connection, warmer light beginning to seep in"
+    },
+    {
+      "id": 41,
+      "narration": "But acknowledgement alone was not enough; the diary's last instruction remained. The spirit was bound to the ticking, caged by the very clock that crowned her tomb. To free her, the clock had to be silenced forever — not by neglect, which only opened the cage to feed it, but willingly, by a keeper's own hand, as an act of release rather than escape. Anjali looked at the pendulum, swinging in its frantic rhythm, and understood the final price. The moment she stopped it, the cage would open with no keeper to refill it. Whatever Mangamma chose to do then, free at last, would be beyond anyone's control.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, close-up of the swinging brass pendulum of the tall clock, a young woman's resolved hand reaching toward it, the ghost woman watching silently nearby, the cracked ivory face and Roman numerals prominent, tense decisive moment, cold focused light"
+    },
+    {
+      "id": 42,
+      "narration": "Just then headlights swept the yard — Karthik had driven through the night, frantic at her last call, and now he burst through the door shouting her name. The spirit reacted instantly to the intruder; the air screamed cold, and the shadow surged toward him, mistaking him for a threat to its long-awaited reckoning. Anjali threw herself between them. \"No!\" she cried. \"He is not of the blood. The debt is mine to answer, not his. Take it out on me if you must, but the truth is spoken now — let it be enough.\" Karthik froze in the doorway, staring at the impossible thing before him.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young man frozen in shock at a doorway with car headlights behind him, a young woman flinging her arms wide to shield him from a surging spectral shadow woman, the tall clock looming, chaotic cold energy, dramatic high contrast"
+    },
+    {
+      "id": 43,
+      "narration": "For a long, agonising moment the spirit hung over them, trembling between a hundred years of rage and the first kind words it had ever been offered. Anjali kept her eyes on the hollow face and spoke softly, the way one speaks to a frightened child. \"You don't have to count anymore,\" she said. \"It's finished. Let me set you free.\" The shadow drew back, the lethal cold easing from the room. Slowly, deliberately, Anjali turned to the clock. The hands stood at three thirty-two and counting, seconds from the minute that had claimed her family for generations. She reached for the swinging pendulum.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman reaching out to grasp the swinging brass pendulum of the tall clock, the ghost woman hovering behind her now calm and still, the clock hands at 3:32, a young man watching breathless in the background, suspended pivotal tension, softening light"
+    },
+    {
+      "id": 44,
+      "narration": "Her fingers closed around the cold brass. The pendulum fought her, throbbing like a living heart, the ticking shrieking in protest. With every ounce of her strength and will Anjali held it fast — and stopped it. The pendulum hung dead in her grip. The ticking ceased. In the ringing silence that followed, the hands settled forever on three thirty-three, but this time no death came. Instead, behind the clock, the small skeleton in the wall let out a sound like a long-held breath finally released, and the bound spirit of Mangamma rose free of the gears for the first time in a hundred years.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman gripping the now-stilled brass pendulum, the clock hands frozen at 3:33, a luminous translucent spirit of a young girl rising and lifting free from the clock's gears, soft glowing release of energy, the dark hall brightening with gentle light"
+    },
+    {
+      "id": 45,
+      "narration": "The terrible hollow-eyed shadow was gone. In its place stood a young girl, no more than twelve, in a clean white sari, her face whole and gentle, her eyes no longer empty but brimming with a sorrow that was finally being set down. She looked at Anjali — truly looked at her — and brought her small palms together in a quiet gesture of thanks. The killing cold melted into an ordinary warmth. The smell of damp brick faded, replaced by the faint sweetness of jasmine. Then the girl turned toward a soft light that had no source, and walked into it, and was gone.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a peaceful translucent young girl of about twelve in a clean white sari with a whole gentle face and folded palms of gratitude, turning toward a soft warm light, a young woman watching with tears of relief, the dark hall finally glowing softly, redemptive mood"
+    },
+    {
+      "id": 46,
+      "narration": "Anjali sank to the floor, and Karthik rushed to hold her as the strength left her body. The house was different now — lighter, emptier, an ordinary old house at last. Outside, birds had begun to sing for the first time since she arrived. In the days that followed, the village priest helped Anjali lay Mangamma's bones to rest with proper rites beneath a young tamarind tree, her name spoken aloud at last and a small stone raised in her memory. Ramana, recovering slowly, wept when he heard it was finished. A hundred-year wound had finally been allowed to close.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a daytime scene of a small burial with a priest, a young woman and young man placing flowers at a fresh modest stone beneath a young tamarind tree, soft warm morning light, a sense of peace and closure replacing the earlier horror"
+    },
+    {
+      "id": 47,
+      "narration": "Anjali decided not to sell the house after all. It had been her grandmother's, and her grandmother had died trying to protect her; she could not hand it to strangers along with its history. She cleaned it, opened its windows to the light, and let the village air move freely through the rooms that had been sealed in dread for so long. The great teakwood clock she could not bring herself to destroy. It was a monstrous thing, but it was also the last work of her ancestor's hands and the cage that had held a child's pain. She decided, instead, to take it home with her to the city.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a brighter cleaned-up version of the village hall with open windows and sunlight streaming in, a young woman and young man carefully wrapping the tall silent teakwood clock in cloth to transport it, a hopeful daytime mood, lingering faint unease"
+    },
+    {
+      "id": 48,
+      "narration": "Weeks passed in the city, and the village and its terrors began to feel like a fever that had broken. Anjali and Karthik set a date for their wedding. The clock she placed in the corner of her flat, unwound and silent, more a memorial than a timepiece — a reminder of Mangamma, and of the grandmother who had loved her enough to die. She never wound it. She never even kept the little brass key near it. It stood there dark and still, harmless at last, and slowly she stopped glancing at it in fear each time she passed. The curse was broken. She was free.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, the tall teakwood clock standing silent and dark in the corner of a modern city apartment, a young woman walking past it calmly in warm domestic lamplight, a peaceful ordinary evening, only the faintest shadow of unease"
+    },
+    {
+      "id": 49,
+      "narration": "Then, one night, Anjali woke at exactly thirty-three minutes past three. She lay still in the dark, unsure what had roused her, her old fear stirring like a cold draught. The flat was quiet. Karthik breathed evenly beside her. She told herself it was nothing, a dream, the ghost of a habit. But as she settled back against the pillow, she heard it — soft, impossibly soft, drifting from the corner where the dark clock stood. A single, deliberate sound in the silence of the sleeping city. Tick. She held her breath, certain she had imagined it. A long pause. Then, again. Tick.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman lying awake wide-eyed in a dark bedroom, moonlight on her face, in the corner the tall silent clock with its hands at 3:33, a faint ominous glow around its pendulum, returning dread, cold blue light"
+    },
+    {
+      "id": 50,
+      "narration": "Anjali rose and crossed the room on unsteady legs. The clock stood exactly as she had left it — unwound, the key nowhere near, the pendulum that she herself had stopped a hundred miles away. And yet the pendulum was moving. A slow, tiny arc, back and forth, ticking out the seconds it had no possible way to count. The hands had crept forward a single minute past three thirty-three. As she stared, frozen, a terrible understanding crawled up her spine. Mangamma was free, yes. But Mangamma had not been the clock. She had only been its first prisoner — and a cage, once built, is always hungry for another.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman standing frozen before the tall clock in a dark apartment, the brass pendulum impossibly swinging on its own with no key inserted, the hands just past 3:33, a faint sinister glow deep in the gears, creeping renewed horror, cold green light"
+    },
+    {
+      "id": 51,
+      "narration": "She backed away, and her bare heel touched something cold on the floor. She looked down. There, gleaming in the moonlight where it could not possibly be, lay the little brass winding key — the key she had left behind in a sealed house a hundred miles away. It had found its way to her, as it had found its way to keeper after keeper across a hundred years. From the corner, the ticking quickened, falling into rhythm with the frightened pounding of her heart, patient and certain and waiting. The clock did not need Mangamma anymore. It had a new keeper now. It had her.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a small tarnished brass winding key lying on a dark apartment floor in a shaft of moonlight, a young woman's bare feet stepping back from it in horror, the ticking clock looming in the corner behind, deeply ominous, cold dramatic light"
+    },
+    {
+      "id": 52,
+      "narration": "Anjali understood at last the full shape of the trap. The curse had never been about justice for Mangamma; that had only been the chain it used to bind her. The clock itself was the true horror — a cage that craved an occupant, that fed on guilt and fear and would never, ever be allowed to fall silent for long. Her grandmother had spent sixty years winding it not to feed a ghost, but to keep the cage from reaching out for someone new. And Anjali, by freeing Mangamma, had not ended the cycle. She had simply emptied the cage and made herself the thing it wanted to fill it with.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a haunting wide shot of the tall teakwood clock dominating a dark room, its cracked ivory face seeming almost like a watching presence, a small frightened young woman dwarfed before it, the cage-like wooden case emphasized, profound dread, cold light"
+    },
+    {
+      "id": 53,
+      "narration": "She thought of running, of smashing it to splinters, of burning it in the street. But she knew, with the bone-deep certainty the night had given her, that it would only find her again, or find Karthik, or find the children they had not yet had. A cage that wants you does not let go. The ticking from the corner softened, almost soothing now, almost gentle, like a lullaby — or a promise. The hands strained toward the next stroke of the minute. And in the silence between the ticks, she heard, very faintly, the dry whisper of a voice that was not Mangamma's begin to count.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a young woman standing trembling and torn before the gently ticking tall clock in a dark room, faint ghostly counting whispers visualized as cold wisps around the clock face, the hands near the minute mark, a lullaby-like yet sinister atmosphere, cold blue-green light"
+    },
+    {
+      "id": 54,
+      "narration": "And so, on a quiet night in the city, far from the village that had buried its secret for a hundred years, Anjali knelt before the dark teakwood clock. Her hand was shaking as it closed around the cold brass key on the floor. She knew exactly what it meant — that she was sealing herself into the cage just as her grandmother had, just as the keepers before her, for as long as she lived and breathed. But she also knew the price of letting it stop. So she fitted the key into the worn old keyhole, and she began, slowly, to wind. Tick. Tick. Tick. Somewhere, the cage smiled. And it began, patiently, to wait for the one who would come after her.",
+      "image_prompt": "2D animated horror cartoon, muted palette, moonlight, heavy shadows, cinematic, a final haunting image of a young woman kneeling and turning the small brass key in the keyhole of the tall pendulum clock, her face a mask of grim resignation and dread, the pendulum beginning to swing, a faint sinister presence in the cracked clock face, cold moonlight, chilling final tone"
+    }
+  ]
+}
