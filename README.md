@@ -31,7 +31,7 @@ python -m src.run              # light path: dub owned sources via klipr
 ## Deploy (Railway — two services from this repo)
 1. **Generator** (heavy, needs ffmpeg): build from `Dockerfile.generator`
    (`railway.generator.json`), cron-scheduled — runs `python -m src.produce`.
-2. **Light cron** (no ffmpeg): build from `Dockerfile` (`railway.json`) —
+2. **Light cron** (no ffmpeg): build from `Dockerfile` (`.railway/railway.ts`) —
    runs `python -m src.run` for klipr-delegated dubbing of owned sources.
 
 ### Required env vars
