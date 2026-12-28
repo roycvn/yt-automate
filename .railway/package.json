@@ -1,0 +1,11 @@
+{
+  "name": "railway-config",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "devDependencies": {
+    "railway": "^3.26.0"
+  }
+}

@@ -7,7 +7,7 @@ Python, or ffmpeg.
 
 ## 1. Push the repo
 
-The deploy assets (`Dockerfile`, `railway.json`, `.dockerignore`) are
+The deploy assets (`Dockerfile`, `.railway/railway.ts`, `.dockerignore`) are
 already committed. From this directory:
 
 ```
@@ -18,7 +18,7 @@ git push origin main
 
 1. Go to https://railway.app/new
 2. **Deploy from GitHub Repo** → pick this repo (`yt-automate`).
-3. Railway detects `railway.json` + `Dockerfile` automatically.
+3. Railway detects the `Dockerfile`; run `railway config apply` for the start command and health check.
 4. **Settings → Networking → Generate Domain**. Save the URL — looks
    like `https://yta-production-xxxx.up.railway.app`.
 
